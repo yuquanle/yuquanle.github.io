@@ -29,6 +29,11 @@ def intercept(route):
         return route.fulfill(json=sample,headers={'Access-Control-Allow-Origin':origin})
     if req.url == endpoint and req.method=='GET':
         headers = {'Access-Control-Allow-Origin':origin}
+        if mode=='reconnect':
+            if calls.count(('GET',endpoint))==1:
+                return route.abort('internetdisconnected')
+            restored={**saved,'total':saved['total']+1}
+            return route.fulfill(json=restored,headers=headers)
         if mode in ('offline','missing','alternate'):
             return route.abort('internetdisconnected')
         if mode == 'stale':
@@ -62,7 +67,7 @@ def intercept(route):
 
 with sync_playwright() as api:
     browser=api.chromium.launch(channel='chrome')
-    for mode in ['online','late','manual','alternate','limited','malformed','offline','timeout','stale','missing']:
+    for mode in ['reconnect','online','late','manual','alternate','limited','malformed','offline','timeout','stale','missing']:
         calls.clear()
         page=browser.new_page(viewport={'width':390,'height':844}, reduced_motion='reduce')
         if mode in ('late','manual'):
@@ -103,10 +108,15 @@ with sync_playwright() as api:
             expect(page.locator('#visit-note')).to_contain_text('Snapshot')
             expect(page.locator('#visits')).to_have_text(f"{saved['total']:,}")
             expect(page.locator('#countries')).to_have_text(str(len(saved['counts'])))
+            if mode=='reconnect':
+                page.evaluate("window.dispatchEvent(new Event('online'))")
+                expect(page.locator('#visitors')).to_have_attribute('data-source','live')
+                expect(page.locator('#visits')).to_have_text(f"{saved['total']+1:,}")
+                page.evaluate("window.dispatchEvent(new Event('online'))")
             if mode=='timeout':
                 page.wait_for_timeout(8200)
                 expect(page.locator('#visit-stats')).to_be_visible()
-        assert calls.count(('GET',endpoint))==1
+        assert calls.count(('GET',endpoint))==(2 if mode=='reconnect' else 1)
         page.click('#view-all')
         expect(page.locator('.publication')).to_have_count(len(json.loads((ROOT/'_data/publications.json').read_bytes())))
         assert not errors,errors

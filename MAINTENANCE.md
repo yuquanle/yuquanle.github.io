@@ -142,6 +142,14 @@ wrangler deploy --config tools/visitors/wrangler.json
 
 仅用 GET 核对统计接口。禁止使用真实 POST 做压测。测试使用 `tests/visitors-worker.test.mjs` 中的内存 SQLite 或 Wrangler 本地模式。开启浏览器的自动化测试使用 `tests/visitors-browser.py`，它拦截全部网络请求并在隔离环境内模拟正常、限流、错误数据、断网和超时。
 
+### 备用统计入口
+
+`visitor_backup` 为空时只使用主入口。网络恢复后，已打开的访客区会重试失败的读取，浏览器的隐私选择仍然有效。备用入口必须指向同一计数器，不要接入第二套独立统计。
+
+1. `tools/visitors/relay/` 是可选的 Cloudflare Pages Function，仅处理 `/views`。通过服务绑定 `COUNTER` 调用原有 Worker，沿用同一个 D1 数据库、全站写入限制和隐私检查。主页继续使用 GitHub Pages。此接口也消耗免费请求额度，不能保证所有网络可用。
+2. 仅在已获准发布备用入口且 Cloudflare 已授予 `pages:write` 时操作。复制该子目录的 `wrangler.example.json` 为同目录的 `wrangler.json`，核对服务名和账号。用 Wrangler 在该目录创建或选用本人控制的 Pages 项目，再运行 `wrangler pages deploy --branch main`。不要提交本地配置或上传主页内容。
+3. 用 GET 验证实际签发的生产域名、跨域响应头和汇总数据。只在验证后将完整 HTTPS 地址（含 `/views`）填入 `_config.yml` 的 `visitor_backup`，按常规流程发布到 GitHub。分别检查主入口不通和两个入口都不通的场景。停用前先清空该字段并确认主页发布完成。
+
 ## 自动更新访客快照
 
 `_data/visitors.json` 来源为正式接口的公开汇总，由 `.github/workflows/visitors.yml` 每 4 小时检查一次，实际时间受 GitHub 调度影响。只在统计内容变化时提交并显式请求 GitHub Pages 重建。发布仍由 main 分支根目录的 Jekyll 负责。脚本拒绝非法数据、未来日期和计数倒退。快照标注的 UTC 时间是上次保存时间，Last updated 是最近一次计数的日期。

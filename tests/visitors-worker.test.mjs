@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import worker from '../tools/visitors/worker.mjs';
+import relay from '../tools/visitors/relay/public/_worker.js';
 
 const site = 'https://yuquanle.github.io';
 const route = 'https://example.org/views';
@@ -54,6 +55,31 @@ test('Reject cross-site, non-empty, arbitrary URL, opted-out and excessive submi
   assert.equal((await (await get()).json()).total,0);
   db.close();
   assert.equal((await get()).status,503);
+});
+
+test('Backup forwards only the counter route and shares the primary budget and privacy checks',async t => {
+  const {db,env,get,post}=fixture();
+  t.after(()=>db.close());
+  const bound={COUNTER:{fetch:request=>worker.fetch(request,env)}};
+  const submit=(headers={},address=route)=>{
+    const request=new Request(address,{method:'POST',headers:{Origin:site,...headers}});
+    request.cf={country:'CN'};
+    return relay.fetch(request,bound);
+  };
+  assert.equal((await submit({Origin:'https://invalid.example'})).status,403);
+  assert.equal((await submit({},route+'?extra=1')).status,404);
+  assert.equal((await relay.fetch(new Request(route,{method:'DELETE'}),bound)).status,405);
+  assert.equal((await submit({'Sec-GPC':'1'})).status,204);
+  assert.equal((await submit({'Content-Type':'text/plain'})).status,403);
+  assert.equal((await submit()).status,204);
+  assert.equal((await post('JP')).status,204);
+  const response=await relay.fetch(new Request(route,{headers:{Origin:site}}),bound);
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'),site);
+  assert.deepEqual(await response.json(),await (await get()).json());
+  assert.deepEqual((await (await get()).json()).counts,{CN:1,JP:1});
+  env.BURST.limit=()=>({success:false});
+  assert.equal((await submit()).status,429);
+  assert.equal((await (await get()).json()).total,2);
 });
 
 test('Site budget is enforced globally and rolls over at UTC midnight',async () => {

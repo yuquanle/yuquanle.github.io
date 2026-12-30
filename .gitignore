@@ -12,3 +12,4 @@ __pycache__/
 .env*
 node_modules/
 /tools/visitors/wrangler.json
+/tools/visitors/relay/wrangler.json

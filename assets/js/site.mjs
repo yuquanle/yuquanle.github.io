@@ -136,13 +136,21 @@ const lazy=new IntersectionObserver(async entries=>{
   let paint;
   if (saved) showVisits(saved);
   if (live) {
-    getVisitors(read,saved).then(stats=>{
+    async function refresh() {
+      let stats;
+      try {
+        stats=await getVisitors(read,saved);
+      } catch {
+        if (!saved) $('#visit-note').textContent='Visitor statistics are temporarily unavailable.';
+        // Retry the display on reconnect even if this browser opted out of counting.
+        window.addEventListener('online',refresh,{once:true});
+        return;
+      }
       showVisits(stats);
       points=stats.points;
       paint?.(points);
-    }).catch(()=>{
-      if (!saved) $('#visit-note').textContent='Visitor statistics are temporarily unavailable.';
-    });
+    }
+    refresh();
   } else {
     $('#visit-note').textContent=endpoint?'Local preview. Visits are not counted.':'Visitor statistics are paused.';
   }
