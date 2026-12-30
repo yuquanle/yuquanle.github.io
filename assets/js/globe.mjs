@@ -73,7 +73,7 @@ export async function mount(section,regionalPoints) {
   const control=section.querySelector('#rotate');
   const geo=await fetch(new URL('../data/land-110m.json',import.meta.url)).then(r=>r.json());
   const land=coast(geo), grid=graticule();
-  let points=[];
+  let points=[], userMoved=false;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let turn=104, tilt=24, drag, visible=false, playing=!motion.matches;
   let frame=0, previous=0;
@@ -119,7 +119,7 @@ export async function mount(section,regionalPoints) {
     for (const [v,w] of points) {
       const [x,y,z]=project(v);
       if(z<.035)continue;
-      const r=Math.min(6,2.4+Math.log10(w)*.88)*Math.min(1,z*5);
+      const r=Math.min(6,3+Math.log10(w)*.75)*Math.min(1,z*5);
       const halo=ctx.createRadialGradient(x,y,0,x,y,r*3.4);
       halo.addColorStop(0,'#ff9145cf');halo.addColorStop(1,'#ff964000');
       ctx.fillStyle=halo;ctx.beginPath();circle(x,y,r*3.4);ctx.fill();
@@ -153,9 +153,10 @@ export async function mount(section,regionalPoints) {
   motion.onchange=()=>{playing=!motion.matches;sync()};
   document.addEventListener('visibilitychange',sync);
   addEventListener('palettechange',draw);
-  control.onclick=()=>{playing=!playing;sync()};
+  control.onclick=()=>{userMoved=true;playing=!playing;sync()};
   canvas.onpointerdown=e=>{
     if(!e.isPrimary || e.button!==0)return;
+    userMoved=true;
     canvas.setPointerCapture(e.pointerId);
     drag=[e.clientX,e.clientY,turn,tilt];
     sync();
@@ -171,6 +172,7 @@ export async function mount(section,regionalPoints) {
     const v={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];
     if(e.key===' ')control.click();
     else if (v) {
+      userMoved=true;
       turn+=v[0];
       tilt=Math.max(-80,Math.min(80,tilt+v[1]));
       draw();
@@ -182,6 +184,12 @@ export async function mount(section,regionalPoints) {
   canvas.dataset.ready='true';
   const regions=await regionalPoints;
   points=regions.map(([,lon,lat,weight])=>[vector(lon,lat),weight]);
-  if (regions.length && !drag && turn===104 && tilt===24) turn=regions.slice().sort((a,b)=>b[3]-a[3])[0][1];
+  // The animation may already be running while the network response arrives.
+  // Start facing a real marker, without overriding a manual pan or pause.
+  if (regions.length && !userMoved) {
+    const focus=regions.reduce((best,next)=>next[3]>best[3]?next:best);
+    turn=focus[1]-12;
+    tilt=Math.min(48,Math.max(-48,focus[2]*.7));
+  }
   draw();
 }
