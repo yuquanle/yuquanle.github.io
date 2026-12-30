@@ -1,16 +1,31 @@
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me">Homepage</a></li>
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="home"><i data-icon="home"></i>Homepage</a>
+    <nav id="nav" aria-label="Sections">
+      <a href="#about-me" aria-current="location">About Me</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#honors">Honors</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Academic Services</a>
+      <div class="more">
+        <button id="more" aria-expanded="false" aria-controls="extras">More <i data-icon="down"></i></button>
+        <div id="extras" hidden>
+          <a href="#talks">Invited Talks</a>
+          <a href="#competitions">Competitions</a>
+          <a href="#patents">Patents</a>
+          <a href="#visitors">Visitors</a>
+        </div>
+      </div>
+    </nav>
+    <div class="themes">
+      <button id="theme" aria-controls="palette" aria-expanded="false" aria-label="Choose color theme"><i data-icon="moon"></i></button>
+      <div id="palette" hidden>
+        <button data-choice="light"><i data-icon="sun"></i>Light</button>
+        <button data-choice="dark"><i data-icon="moon"></i>Dark</button>
+        <button data-choice="system"><i data-icon="system"></i>System</button>
+      </div>
     </div>
+    <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
   </div>
-</div>
+</header>

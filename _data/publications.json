@@ -1,0 +1,625 @@
+[
+  {
+    "id": "memory",
+    "title": "Memory in the Background: Asynchronous Reasoner–Memorizer Framework for Long-Horizon Agents",
+    "authors": [
+      "Jiawei Wang",
+      "Mianjia Huang",
+      "Zheqi Lv",
+      "Yuquan Le",
+      "Junfeng Fang",
+      "Ziyuan Wang",
+      "Qiwei Ma",
+      "Shaozu Yuan",
+      "Xueqi Li*",
+      "Zhe Quan",
+      "Tat-Seng Chua"
+    ],
+    "venue": "SIGKDD",
+    "year": 2027,
+    "code_url": "https://github.com/JiaweiWang-AI/ARM",
+    "project_url": "https://jiaweiwang-ai.github.io/ARM/",
+    "preview_label": "Long-Horizon Agents",
+    "doi": "10.1145/3862868.3871332",
+    "citation": {
+      "booktitle": "Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1",
+      "series": "KDD '27",
+      "publisher": "Association for Computing Machinery",
+      "address": "New York, NY, USA",
+      "location": "San Jose, CA, USA",
+      "isbn": "979-8-4007-3134-1"
+    }
+  },
+  {
+    "id": "length-aligned",
+    "title": "Length-Aligned Fine-Tuning of Genomic Language Models for Deletion Variant Pathogenicity Prediction",
+    "authors": [
+      "Zixuan Huang",
+      "Yuquan Le",
+      "Jiawei Wang",
+      "Yaning Yang*"
+    ],
+    "venue": "BIBM",
+    "year": 2026,
+    "program_url": "https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule_Videos.html#p-B2149",
+    "citation": {
+      "booktitle": "2026 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)"
+    },
+    "image": "assets/images/publications/length-aligned.webp",
+    "image_alt": "Model architecture for length-aligned fine-tuning",
+    "image_credit": "BIBM 2026 · B2149 · Authors’ presentation, 3:52",
+    "video_url": "https://video.computer.org/BIBM26/5jaPVg0olswF60MNxc28AY-B2149-huang.mp4",
+    "image_source": "https://video.computer.org/BIBM26/5jaPVg0olswF60MNxc28AY-B2149-huang.mp4#t=232"
+  },
+  {
+    "id": "tpvepr",
+    "title": "TPVEPR: Relation-Aware Set Transformer for Tissue-Specific Promoter eQTL Prioritization",
+    "authors": [
+      "Yaning Yang",
+      "Yixin Peng",
+      "Yuquan Le",
+      "Jiawei Wang",
+      "Haitao Zou",
+      "Shaoliang Peng*"
+    ],
+    "venue": "BIBM",
+    "year": 2026,
+    "program_url": "https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule_Videos.html#p-B2136",
+    "citation": {
+      "booktitle": "2026 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)"
+    },
+    "image": "assets/images/publications/tpvepr.webp",
+    "image_alt": "Overview of TPVEPR",
+    "image_credit": "BIBM 2026 · B2136 · Authors’ presentation, 2:15",
+    "video_url": "https://video.computer.org/BIBM26/2yV2yJ8mAqFIMCHPVFYZgl-B2136-yang.mp4",
+    "image_source": "https://video.computer.org/BIBM26/2yV2yJ8mAqFIMCHPVFYZgl-B2136-yang.mp4#t=135"
+  },
+  {
+    "id": "boundary-sam",
+    "title": "Boundary-aware Segment Anything Model for Skin Lesion Segmentation",
+    "authors": [
+      "Quan Hong",
+      "Weisheng Wang",
+      "Yuquan Le",
+      "Jiawei Wang",
+      "Ka Huang",
+      "Hua Liang",
+      "Zhenhua Tang",
+      "Zhe Quan"
+    ],
+    "venue": "BIBM",
+    "year": 2026,
+    "program_url": "https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule_Videos.html#p-B1908",
+    "image": "assets/images/publications/boundary-sam.webp",
+    "image_alt": "Figure 2. Overview of Bound-SAM",
+    "image_credit": "BIBM 2026 · B1908 · Authors’ presentation, 3:55",
+    "video_url": "https://video.computer.org/BIBM26/5D51I9bz14Cx3IW0bpCFjj-B1908-Hong.mp4",
+    "image_source": "https://video.computer.org/BIBM26/5D51I9bz14Cx3IW0bpCFjj-B1908-Hong.mp4#t=235",
+    "pdf_url": "https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec6/papers/B1908.pdf",
+    "citation": {
+      "booktitle": "2026 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)"
+    }
+  },
+  {
+    "id": "llm4elcm",
+    "title": "LLM4ELCM: Multi-View Enhanced Large Language Models for Explainable Legal Case Matching",
+    "authors": [
+      "Congqing He",
+      "Haichuan Hu",
+      "Hao Zhang",
+      "Yuquan Le*",
+      "Jiawei Wang",
+      "Jacky Chi Kit Ng"
+    ],
+    "venue": "Information Sciences",
+    "year": 2026,
+    "corresponding_author": true,
+    "paper_url": "https://www.sciencedirect.com/science/article/pii/S0020025526011308",
+    "code_url": "https://github.com/hecongqing/LLM4ELCM",
+    "doi": "10.1016/j.ins.2026.124199",
+    "citation": {
+      "journal": "Information Sciences",
+      "volume": "761",
+      "pages": "124199",
+      "year": 2027
+    },
+    "image": "assets/images/publications/llm4elcm-framework.jpg",
+    "image_alt": "Framework of MVP-LLM4ELCM for rationale extraction, explanation generation and matching prediction",
+    "image_source": "https://ars.els-cdn.com/content/image/1-s2.0-S0020025526011308-gr2.jpg",
+    "image_credit": "LLM4ELCM paper · Figure 2 · official Elsevier image asset"
+  },
+  {
+    "id": "deeptaxon",
+    "title": "DeepTaxon: An Interpretable Retrieval-Augmented Multimodal Framework for Unified Species Identification and Discovery",
+    "authors": [
+      "Jiawei Wang",
+      "Ming Lei",
+      "Yaning Yang",
+      "Xinyan Lin",
+      "Yuquan Le",
+      "Qiwei Ma",
+      "Zhiwei Xu",
+      "Zheqi Lv",
+      "Yuchen Ang",
+      "Zhe Quan*",
+      "Tat-Seng Chua"
+    ],
+    "venue": "SIGKDD",
+    "year": 2026,
+    "paper_url": "https://arxiv.org/abs/2604.24029",
+    "code_url": "https://github.com/JiaweiWang-AI/DeepTaxon",
+    "abstract": "Identifying species in biology among tens of thousands of visually similar taxa while discovering unknown species in open-world environments remains a fundamental challenge in biodiversity research. Current methods treat identification and discovery as separate problems, with classification models assuming closed sets and discovery relying on threshold-based rejection. Here we present DeepTaxon, a retrieval-augmented multimodal framework that unifies species identification and discovery through interpretable reasoning over retrieved visual evidence. Given a query image, DeepTaxon retrieves the top-$k$ candidate species with $n$ exemplar images each from a retrieval index and performs chain-of-thought comparative reasoning. Critically, we redefine discovery as an explicit, retrieval-based decision problem rather than an implicit parametric memory problem. A sample is novel if and only if the retrieval index lacks sufficient evidence for identification, so each retrieval naturally yields a classification or discovery label without manual annotation, thereby providing automatic supervision for both tasks. We train the framework via supervised fine-tuning on synthetic retrieval-augmented data, followed by reinforcement learning on hard samples, converting high-recall retrieval into high-precision decisions that scale to massive taxonomic vocabularies. Extensive experiments on a large-scale in-distribution benchmark and six out-of-distribution datasets demonstrate consistent improvements in both identification and discovery. Ablation studies further reveal effective test-time scaling with candidate count $k$ and exemplar count $n$, strong zero-shot transfer to unseen domains, and consistent performance across retrieval encoders, establishing an interpretable solution for biodiversity research.",
+    "doi": "10.1145/3770855.3818997",
+    "citation": {
+      "booktitle": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+      "pages": "12231--12242"
+    },
+    "pdf_url": "https://arxiv.org/pdf/2604.24029"
+  },
+  {
+    "id": "imbalance",
+    "title": "On Imbalance in Case Types: Evaluating and Enhancing PLMs for Criminal Court View Generation",
+    "authors": [
+      "Yuquan Le",
+      "Zheng Xiao",
+      "Yan Ding*",
+      "Eng Siong Chng",
+      "Kenli Li"
+    ],
+    "venue": "TNNLS",
+    "year": 2025,
+    "paper_url": "https://ieeexplore.ieee.org/document/11224688",
+    "project_url": "https://yuquanle.github.io/Case-type-oriented-metrics-homepage/",
+    "code_url": "https://github.com/yuquanle/CVG_Imbalance",
+    "abstract": "Criminal Court View Generation (CCVG) task aims to produce succinct and coherent summaries of fact descriptions, providing interpretable opinions for verdicts. Traditional text generation evaluation metrics, such as ROUGE, BLEU, and BERTSCORE, are extensively employed for this task and measure performance by averaging the assessment scores of all samples within the test set. However, these sample-averaged metrics encounter two primarily dilemmas: 1) they fail to fairly assess overall evaluation scores across different case types, and 2) they overlook the measurement of the degree of performance imbalance between case types. To fill this research gap, we propose two novel case-type-oriented evaluation metrics: Case-type-oriented Text Generation (CTG) and Case-type-oriented Imbalance Performance (CIP). First, CTG mitigates the unfair assessment among different case types by assigning equal weight to each type. Second, CIP evaluates performance imbalance by measuring the distance between the performance of each case type and the overall performance. We provide three Theorems to elucidate the properties of CIP, demonstrating that CIP can effectively identify the extent to which a CCVG model achieves balanced generation performance across different case types. Furthermore, we propose an embarrassingly simple and effective Charge-Guided Encoder-Decoder (CGED) framework to enhance performance fairly across different case types in encoder-decoder pre-trained language models. Code is available at: https://yuquanle.github.io/Case-type-oriented-metrics-homepage/.",
+    "doi": "10.1109/tnnls.2025.3622490",
+    "citation": {
+      "journal": "IEEE Transactions on Neural Networks and Learning Systems",
+      "volume": "37",
+      "number": "4",
+      "pages": "1605--1617",
+      "year": 2026
+    },
+    "image": "assets/images/publications/imbalance-metrics.png",
+    "image_alt": "Calculation diagram for the case-type-oriented text generation metric (CTG)",
+    "image_source": "https://github.com/yuquanle/CVG_Imbalance/blob/main/figs/CTG.png",
+    "image_credit": "CTG evaluation metric · official CVG_Imbalance repository"
+  },
+  {
+    "id": "ncg",
+    "title": "Neural Causal Graph for Interpretable and Intervenable Classification",
+    "authors": [
+      "Jiawei Wang",
+      "Shaofei Lu*",
+      "Da Cao",
+      "Dongyu Wang",
+      "Yuquan Le",
+      "Zhe Quan",
+      "Tat-Seng Chua"
+    ],
+    "venue": "ICLR",
+    "year": 2025,
+    "paper_url": "https://openreview.net/forum?id=nmvmPIi185",
+    "code_url": "https://github.com/JiaweiWang-AI/NCG",
+    "citation": {
+      "booktitle": "The Thirteenth International Conference on Learning Representations"
+    },
+    "abstract": "Advancements in neural networks have significantly enhanced the performance of classification models, achieving remarkable accuracy across diverse datasets. However, these models often lack transparency and do not support interactive reasoning with human users, which are essential attributes for applications that require trust and user engagement. To overcome these limitations, we introduce an innovative framework, Neural Causal Graph (NCG), that integrates causal inference with neural networks to enable interpretable and intervenable reasoning. We then propose an intervention training method to model the intervention probability of the prediction, serving as a contextual prompt to facilitate the fine-grained reasoning and human-AI interaction abilities of NCG. Our experiments show that the proposed framework significantly enhances the performance of traditional classification baselines. Furthermore, NCG achieves nearly 95\\% top-1 accuracy on the ImageNet dataset by employing a test-time intervention method. This framework not only supports sophisticated post-hoc interpretation but also enables dynamic human-AI interactions, significantly improving the model's transparency and applicability in real-world scenarios.",
+    "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/f25d75fc760aec0a6174f9f5d9da59b8-Paper-Conference.pdf"
+  },
+  {
+    "id": "termdiffusum",
+    "title": "TermDiffuSum: A Term-guided Diffusion Model for Extractive Summarization of Legal Documents",
+    "authors": [
+      "Xiangyun Dong",
+      "Wei Li*",
+      "Yuquan Le",
+      "Zhangyue Jiang",
+      "Junxi Zhong",
+      "Zhong Wang"
+    ],
+    "venue": "COLING",
+    "year": 2025,
+    "pdf_url": "https://aclanthology.org/2025.coling-main.216.pdf",
+    "code_url": "https://github.com/huaand/TermDiffuSum-",
+    "paper_url": "https://aclanthology.org/2025.coling-main.216/",
+    "citation": {
+      "booktitle": "Proceedings of the 31st International Conference on Computational Linguistics",
+      "pages": "3222--3235"
+    },
+    "abstract": "Extractive summarization for legal documents aims to automatically extract key sentences from legal texts to form concise summaries. Recent studies have explored diffusion models for extractive summarization task, showcasing their remarkable capabilities. Despite these advancements, these models often fall short in effectively capturing and leveraging the specialized legal terminology crucial for accurate legal summarization. To address the limitation, this paper presents a novel term-guided diffusion model for extractive summarization of legal documents, named TermDiffuSum. It incorporates legal terminology into the diffusion model via a well-designed multifactor fusion noise weighting schedule, which allocates higher attention weight to sentences containing a higher concentration of legal terms during the diffusion process. Additionally, TermDiffuSum utilizes a re-ranking loss function to refine the model’s selection of more relevant summaries by leveraging the relationship between the candidate summaries generated by the diffusion process and the reference summaries. Experimental results on a self-constructed legal summarization dataset reveal that TermDiffuSum outperforms existing diffusion-based summarization models, achieving improvements of 3.10 in ROUGE-1, 2.84 in ROUGE-2, and 2.89 in ROUGE-L. To further validate the generalizability of TermDiffuSum, we conduct experiments on three public datasets from news and social media domains, with results affirming the scalability of our approach."
+  },
+  {
+    "id": "grounding",
+    "title": "Spatial–temporal video grounding with cross-modal understanding and enhancement",
+    "authors": [
+      "Shu Luo",
+      "Jingyu Pan",
+      "Da Cao",
+      "Jiawei Wang",
+      "Yuquan Le",
+      "Meng Liu"
+    ],
+    "venue": "ESWA",
+    "year": 2025,
+    "paper_url": "https://www.sciencedirect.com/science/article/pii/S0957417425002726",
+    "doi": "10.1016/j.eswa.2025.126650",
+    "citation": {
+      "journal": "Expert Systems with Applications",
+      "volume": "271",
+      "pages": "126650"
+    }
+  },
+  {
+    "id": "evidence",
+    "title": "辅助判决的案情要素关联与证据提取",
+    "authors": [
+      "刘衍伦",
+      "肖正",
+      "聂振宇",
+      "乐雨泉",
+      "李肯立"
+    ],
+    "venue": "计算机科学",
+    "year": 2025,
+    "paper_url": "https://doi.org/10.11896/jsjkx.240600081",
+    "citation": {
+      "journal": "计算机科学",
+      "volume": "52",
+      "number": "2",
+      "pages": "222--230"
+    },
+    "doi": "10.11896/jsjkx.240600081"
+  },
+  {
+    "id": "rr",
+    "title": "R²: A Novel Recall & Ranking Framework for Legal Judgment Prediction",
+    "authors": [
+      "Yuquan Le†",
+      "Zhe Quan*",
+      "Jiawei Wang†",
+      "Da Cao",
+      "Kenli Li"
+    ],
+    "venue": "TALSP",
+    "year": 2024,
+    "co_first_author": true,
+    "paper_url": "https://ieeexplore.ieee.org/abstract/document/10439618/",
+    "project_url": "https://yuquanle.github.io/RR-homepage/",
+    "code_url": "https://github.com/yuquanle/RR",
+    "abstract": "The legal judgment prediction (LJP) task is to automatically decide appropriate law articles, charges, and term of penalty for giving the fact description of a law case. It considerably influences many real legal applications and has thus attracted the attention of legal practitioners and AI researchers in recent years. In real scenarios, many confusing charges are encountered, makes LJP challenging. Intuitively, for a controversial legal case, legal practitioners usually first obtain various possible judgment results as candidates based on the fact description of the case; then these candidates generally need to be carefully considered based on the facts and the rationality of the candidates. Inspired by this observation, this paper presents a novel Recall & Ranking framework, dubbed as R2, which attempts to formalize LJP as a two-stage problem. The recall stage is designed to collect high-likelihood judgment results for a given case; these results are regarded as candidates for the ranking stage. The ranking stage introduces a verification technique to learn the relationships between the fact description and the candidates. It treats the partially correct candidates as semi-negative samples, and thus has a certain ability to distinguish confusing candidates. Moreover, we devise a comprehensive judgment strategy to refine the final judgment results by comprehensively considering the rationality of multiple probable candidates. We carry out numerous experiments on two widely used benchmark datasets. The experimental results demonstrate our proposed approach’s effectiveness compared to the other competitive baselines.",
+    "doi": "10.1109/taslp.2024.3365389",
+    "citation": {
+      "journal": "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+      "volume": "32",
+      "pages": "1609--1622"
+    },
+    "image": "assets/images/publications/rr.webp",
+    "image_alt": "Recall and ranking stages of R², with the fact description and law articles as inputs.",
+    "image_source": "https://yuquanle.github.io/RR-homepage/static/images/pipeline.png",
+    "image_credit": "Project · R² pipeline"
+  },
+  {
+    "id": "tml",
+    "title": "Topology-aware Multi-task Learning Framework for Civil Case Judgment Prediction",
+    "authors": [
+      "Yuquan Le",
+      "Sheng Xiao*",
+      "Zheng Xiao",
+      "Kenli Li"
+    ],
+    "venue": "ESWA",
+    "year": 2024,
+    "paper_url": "https://www.sciencedirect.com/science/article/pii/S0957417423026052",
+    "project_url": "https://yuquanle.github.io/tml-homepage/",
+    "code_url": "https://github.com/yuquanle/TML",
+    "abstract": "The civil case judgment prediction (CCJP) task involves automatically determining whether the plea of a plaintiff should be supported by analyzing the given civil case materials. However, most existing studies usually rely on inadequate legal essential elements (i.e., fact descriptions and pleas), and are specifically designed for single-cause scenarios. Consequently, these methods struggle to generalize effectively to real courts, where civil cases involve more complicated legal elements and numerous causes. To resolve the above limitations, we present a novel Topology-aware Multi-task Learning framework, called TML. Concretely, TML adopts the transformer-family pre-trained language models (PLMs) as the backbone to capture the finegrained semantic interactions among various legal elements. To exploit the structural information of the case, we collocate distinct special tokens for each legal element, and then extract the features of the case from different perspectives. Furthermore, to address multiple-cause scenarios, TML incorporates a multi-task learning paradigm to simultaneously predict multiple civil judicial subtasks (i.e., civil causes, civil law articles and final judgment of pleas). To utilize topological dependencies among subtasks, three parameter-free retrievers are integrated to establish inter-task connections. Extensive experiments are conducted on a real-world dataset, and the experimental results show the effectiveness of our proposed method.",
+    "doi": "10.1016/j.eswa.2023.122103",
+    "citation": {
+      "journal": "Expert Systems with Applications",
+      "volume": "238",
+      "pages": "122103"
+    },
+    "image": "assets/images/publications/tml.webp",
+    "image_alt": "Shared encoder and task modules for civil case judgment prediction.",
+    "image_source": "https://yuquanle.github.io/tml-homepage/static/images/TML_model.png",
+    "image_credit": "Project · TML model"
+  },
+  {
+    "id": "grascl",
+    "title": "Graph Reasoning With Supervised Contrastive Learning for Legal Judgment Prediction",
+    "authors": [
+      "Jiawei Wang†",
+      "Yuquan Le†",
+      "Da Cao*",
+      "Shaofei Lu",
+      "Zhe Quan",
+      "Meng Wang"
+    ],
+    "venue": "TNNLS",
+    "year": 2024,
+    "co_first_author": true,
+    "paper_url": "https://ieeexplore.ieee.org/abstract/document/10378955/",
+    "project_url": "https://paperpreview.wixsite.com/grascl",
+    "doi": "10.1109/tnnls.2023.3344634",
+    "citation": {
+      "journal": "IEEE Transactions on Neural Networks and Learning Systems",
+      "volume": "36",
+      "number": "2",
+      "pages": "2801--2815",
+      "year": 2025
+    },
+    "abstract": "Given the fact descriptions of legal cases, the legal judgment prediction (LJP) problem aims to determine three judgment tasks of law articles, charges, and the term of penalty. Most existing studies have considered task dependencies while neglecting the prior dependencies of labels among different tasks. Therefore, how to make better use of the information on the relation dependencies among tasks and labels becomes a crucial issue. To this end, we transform the text classification problem into a node classification framework based on graph reasoning and supervised contrastive learning (SCL) techniques, named GraSCL. Specifically, we first design a graph reasoning network to model the potential dependency structures and facilitate relational learning under various graph topologies. Then we introduce the SCL method for the LJP task to further leverage the label relation on the graph. To accommodate the node classification settings, we extend the traditional SCL method to novel variants for supervised contrastive learning at the node level, which allows the GraSCL framework to be trained efficiently even with small batches. Furthermore, to recognize the importance of hard negative samples in contrastive learning, we introduce a simple yet effective technique called online hard negative mining to enhance our SCL approach. This technique complements our SCL method and enables us to control the number and complexity of negative samples, leading to further improvements in the model's performance. Finally, extensive experiments are conducted on two well-known benchmarks, demonstrating the effectiveness and rationality of our proposed SCL approach as compared to the state-of-the-art competitors.",
+    "image": "assets/images/publications/grascl.webp",
+    "image_alt": "Graph reasoning over law articles followed by node classification.",
+    "image_source": "https://static.wixstatic.com/media/77adb0_91f47966ac8245f0a69167f45d9a8d0a~mv2.png",
+    "image_credit": "Project · GraSCL framework",
+    "code_url": "https://drive.google.com/drive/folders/1sO2IV2H348uwaqBDO-QpaflKAN2VsT9D?usp=sharing"
+  },
+  {
+    "id": "loader",
+    "title": "Loader: A log anomaly detector based on transformer",
+    "authors": [
+      "Tong Xiao",
+      "Zhe Quan",
+      "Zhi-Jie Wang",
+      "Yuquan Le",
+      "Yunfei Du",
+      "Xiangke Liao",
+      "Kenli Li",
+      "Keqin Li"
+    ],
+    "venue": "TSC",
+    "year": 2023,
+    "paper_url": "https://ieeexplore.ieee.org/abstract/document/10138083/",
+    "doi": "10.1109/tsc.2023.3280575",
+    "citation": {
+      "journal": "IEEE Transactions on Services Computing",
+      "volume": "16",
+      "number": "5",
+      "pages": "3479--3492"
+    },
+    "abstract": "Detecting anomalies in logs is crucial for service and system management, since logs are widely used to record the runtime status, and are often the only data available for postmortem analysis. Since anomalies are usually rare in real-world services and systems, a common and feasible practice is to mine or learn normal patterns from logs, and deem the breakers as anomalies. As log sequences are a kind of time series data, RNN (Recurrent Neural Network) and its variants have been extensively employed to capture the normal patterns. Nevertheless, the sequential nature of RNN and its variants makes them hard to parallelize and capture long-term dependencies, which may hinder their performance. To address this issue, in this paper we propose Loader, a novel semi-supervised log anomaly detector based on Transformer, because the Transformer architecture eschews recurrence and is able to draw global dependencies. Loader leverages the Transformer encoder to capture normal patterns from normal log sequences. When detecting, it gives a set of candidate log templates, that may appear after the input log substring under normal conditions. If the template of the actual next log message is not within the candidate set, this implies an anomaly. Previous similar methods select the most possible k log templates all the time, the performance is sensitive to k, and it is nontrivial to pick a proper k. To alleviate this, we design a more flexible and robust ‘top-p’ algorithm, which determines the candidate set based on the cumulative probability of the most possible log templates. Extensive experiments are conducted based on three public log datasets, the experimental results validate the effectiveness and competitiveness of our approach.",
+    "pdf_url": "https://cszjwang.github.io/sub_pages/pps/tsc23.pdf"
+  },
+  {
+    "id": "dml-stvg",
+    "title": "Deconfounded Multimodal Learning for Spatio-temporal Video Grounding",
+    "authors": [
+      "Jiawei Wang",
+      "Zhanchang Ma",
+      "Da Cao",
+      "Yuquan Le",
+      "Junbin Xiao",
+      "Tat-Seng Chua"
+    ],
+    "venue": "ACM MM",
+    "year": 2023,
+    "paper_url": "https://dl.acm.org/doi/abs/10.1145/3581783.3613822",
+    "code_url": "https://github.com/mzc700/DML_STVG",
+    "doi": "10.1145/3581783.3613822",
+    "citation": {
+      "booktitle": "Proceedings of the 31st ACM International Conference on Multimedia",
+      "pages": "7521--7529"
+    }
+  },
+  {
+    "id": "slu",
+    "title": "Building robust spoken language understanding by cross attention between phoneme sequence and asr hypothesis",
+    "authors": [
+      "Zexun Wang†",
+      "Yuquan Le†",
+      "Yi Zhu",
+      "Yuming Zhao",
+      "Mingchao Feng",
+      "Meng Chen",
+      "Xiaodong He"
+    ],
+    "venue": "ICASSP",
+    "year": 2022,
+    "co_first_author": true,
+    "paper_url": "https://ieeexplore.ieee.org/abstract/document/9747198/",
+    "doi": "10.1109/icassp43922.2022.9747198",
+    "citation": {
+      "booktitle": "ICASSP 2022 - 2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+      "pages": "7147--7151"
+    },
+    "pdf_url": "https://arxiv.org/pdf/2203.12067",
+    "abstract": "Building Spoken Language Understanding (SLU) robust to Automatic Speech Recognition (ASR) errors is an essential issue for various voice-enabled virtual assistants. Considering that most ASR errors are caused by phonetic confusion between similar-sounding expressions, intuitively, leveraging the phoneme sequence of speech can complement ASR hypothesis and enhance the robustness of SLU. This paper proposes a novel model with Cross Attention for SLU (denoted as CASLU). The cross attention block is devised to catch the fine-grained interactions between phoneme and word embeddings in order to make the joint representations catch the phonetic and semantic features of input simultaneously and for overcoming the ASR errors in downstream natural language understanding (NLU) tasks. Extensive experiments are conducted on three datasets, showing the effectiveness and competitiveness of our approach. Additionally, We also validate the universality of CASLU and prove its complementarity when combining with other robust SLU techniques.",
+    "image": "assets/images/publications/slu.webp",
+    "image_alt": "CASLU architecture with cross attention between word and phoneme sequences.",
+    "image_source": "https://arxiv.org/pdf/2203.12067#page=2",
+    "image_credit": "ICASSP 2022 · Figure 1 · p. 2"
+  },
+  {
+    "id": "iacn",
+    "title": "IACN: Interactive attention capsule network for similar case matching",
+    "authors": [
+      "Hui Li†",
+      "Jin Lu†",
+      "Yuquan Le*",
+      "Jiawei He"
+    ],
+    "venue": "IDA",
+    "year": 2022,
+    "corresponding_author": true,
+    "paper_url": "https://doi.org/10.3233/ida-205632",
+    "doi": "10.3233/ida-205632",
+    "abstract": "The similar case matching task aims to detect which two cases are more similar for a given triplet. It plays a significant role in the legal industry and thus has gained much attention. Due to the rapid development of natural language processing technology, various deep learning techniques have been applied to similar case matching task and obtained attractive performance. Most existing researches usually focus on encoding legal documents into a continuous vector. However, a unified vector is difficult to model multiple elements of the case. In the real world, cases contain numerous elements, which are the basis for legal practitioners to judge the similarity among cases. Legal experts usually focus on whether the two cases have similar legal elements. It makes this task especially challenging. In this paper, we propose a novel model, namely Interactive Attention Capsule Network (dubbed as IACN). It attempts to simulate the process of judgment by legal experts, which captures fine-grained elements similarity to make an interpretable judgment. In other words, the IACN judges the similarity of the case pairs based on the legal elements. The more similar legal elements of a case pair, the higher the degree of similarity of the case pair. In addition, we devise an interactive dynamic routing mechanism, which can better learn the interactive representation of legal elements among cases than the vanilla dynamic routing. We conduct extensive experiments based on a real-world dataset. The experimental results consistently demonstrate the superiorities and competitiveness of our proposed model.",
+    "citation": {
+      "journal": "Intelligent Data Analysis",
+      "volume": "26",
+      "number": "2",
+      "pages": "525--541"
+    },
+    "preview_label": "IACN"
+  },
+  {
+    "id": "enms",
+    "title": "Enhancing N-Gram based metrics with semantics for better evaluation of abstractive text summarization",
+    "authors": [
+      "Jia-Wei He",
+      "Wen-Jun Jiang",
+      "Guo-Bang Chen",
+      "Yu-Quan Le",
+      "Xiao-Fei Ding"
+    ],
+    "venue": "JCST",
+    "year": 2022,
+    "paper_url": "https://link.springer.com/article/10.1007/s11390-022-2125-6",
+    "code_url": "https://github.com/joewellhe/ENMS",
+    "doi": "10.1007/s11390-022-2125-6",
+    "citation": {
+      "journal": "Journal of Computer Science and Technology",
+      "volume": "37",
+      "number": "5",
+      "pages": "1118--1133"
+    }
+  },
+  {
+    "id": "charge",
+    "title": "Legal charge prediction via bilinear attention network",
+    "authors": [
+      "Yuquan Le",
+      "Yuming Zhao",
+      "Meng Chen",
+      "Zhe Quan",
+      "Xiaodong He",
+      "Kenli Li"
+    ],
+    "venue": "CIKM",
+    "year": 2022,
+    "paper_url": "https://dl.acm.org/doi/abs/10.1145/3511808.3557379",
+    "doi": "10.1145/3511808.3557379",
+    "citation": {
+      "booktitle": "Proceedings of the 31st ACM International Conference on Information & Knowledge Management",
+      "pages": "1024--1033"
+    },
+    "pdf_url": "https://chenmengdx.github.io/papers/CIKM-22.pdf",
+    "image": "assets/images/publications/charge.webp",
+    "image_alt": "LeapBank architecture showing the shared encoder, fact–label fusion, and charge prediction.",
+    "image_source": "https://chenmengdx.github.io/papers/CIKM-22.pdf#page=3",
+    "image_credit": "CIKM 2022 · Figure 2 · p. 3"
+  },
+  {
+    "id": "ecai",
+    "title": "Learning to predict charges for legal judgment via self-attentive capsule network",
+    "authors": [
+      "Yuquan Le†,*",
+      "Congqing He†,*",
+      "Meng Chen",
+      "Youzheng Wu",
+      "Xiaodong He",
+      "Bowen Zhou"
+    ],
+    "venue": "ECAI",
+    "year": 2020,
+    "co_first_author": true,
+    "corresponding_author": true,
+    "paper_url": "https://doi.org/10.3233/faia200295",
+    "doi": "10.3233/faia200295",
+    "citation": {
+      "booktitle": "ECAI 2020",
+      "pages": "1802--1809"
+    },
+    "image": "assets/images/publications/ecai-sattcaps.webp",
+    "image_alt": "SAttCaps architecture showing the fact encoder, self-attentive capsule layer and charge prediction.",
+    "image_source": "https://journals.sagepub.com/doi/pdf/10.3233/FAIA200295#page=3",
+    "image_credit": "Yuquan Le et al. · ECAI 2020 · Figure 2 (cropped) · © 2020 The authors and IOS Press",
+    "image_license": "CC BY-NC 4.0",
+    "image_license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "id": "bcth",
+    "title": "BCTH: A Novel Text Hashing Approach via Bayesian Clustering",
+    "authors": [
+      "Ying Wenjie*",
+      "Yuquan Le*",
+      "Hantao Xiong"
+    ],
+    "venue": "AACL",
+    "year": 2020,
+    "corresponding_author": true,
+    "paper_url": "https://aclanthology.org/2020.aacl-main.7/",
+    "code_url": "https://github.com/myazi/SemHash/tree/master",
+    "abstract": "Similarity search is to find the most similar items for a certain target item. The ability of similarity search at large scale plays a significant role in many information retrieval applications, and thus has received much attention. Text hashing is a promising strategy, which utilizes binary encoding to represent documents, obtaining attractive performance. This paper makes the first attempt to utilize Bayesian Clustering for Text Hashing, dubbed as BCTH. Specifically, BCTH is able to map documents to binary codes by utilizing multiple Bayesian Clusterings in parallel, where each Bayesian Clustering is responsible for one bit. Our approach employs the bit-balanced constraint to maximize the amount of information in each bit. Meanwhile, the bit-uncorrected constraint is adopted to keep the independence among all bits. The time complexity of BCTH is linear, where the hash codes and hash function are jointly learned. The experimental results, based on four widely-used datasets, demonstrate that BCTH is competitive, compared with currently competitive baselines in the perspective of both precision and training speed.",
+    "doi": "10.18653/v1/2020.aacl-main.7",
+    "citation": {
+      "booktitle": "Proceedings of the 1st Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics and the 10th International Joint Conference on Natural Language Processing",
+      "pages": "54--62"
+    },
+    "pdf_url": "https://aclanthology.org/2020.aacl-main.7.pdf",
+    "image": "assets/images/publications/bcth.webp",
+    "image_alt": "Multiple Bayesian clusterings turn the input documents into hash codes.",
+    "image_source": "https://aclanthology.org/2020.aacl-main.7.pdf#page=3",
+    "image_credit": "AACL 2020 · Figure 1 · p. 3"
+  },
+  {
+    "id": "secaps",
+    "title": "SECaps: a sequence enhanced capsule model for charge prediction",
+    "authors": [
+      "Congqing He",
+      "Li Peng",
+      "Yuquan Le",
+      "Jiawei He",
+      "Xiangyu Zhu"
+    ],
+    "venue": "ICANN",
+    "year": 2019,
+    "paper_url": "https://link.springer.com/chapter/10.1007/978-3-030-30490-4_19",
+    "doi": "10.1007/978-3-030-30490-4_19",
+    "citation": {
+      "booktitle": "Artificial Neural Networks and Machine Learning – ICANN 2019: Text and Time Series",
+      "pages": "227--239"
+    }
+  },
+  {
+    "id": "similarity",
+    "title": "An efficient framework for sentence similarity modeling",
+    "authors": [
+      "Zhe Quan",
+      "Zhi-Jie Wang",
+      "Yuquan Le",
+      "Bin Yao",
+      "Kenli Li",
+      "Jian Yin"
+    ],
+    "venue": "TALSP",
+    "year": 2019,
+    "paper_url": "https://ieeexplore.ieee.org/abstract/document/8642425/",
+    "code_url": "https://github.com/yuquanle/Sentence-similarity-modeling",
+    "doi": "10.1109/taslp.2019.2899494",
+    "citation": {
+      "journal": "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+      "volume": "27",
+      "number": "4",
+      "pages": "853--865"
+    }
+  },
+  {
+    "id": "acv-tree",
+    "title": "ACV-tree: A New Method for Sentence Similarity Modeling",
+    "authors": [
+      "Yuquan Le",
+      "Zhi-Jie Wang",
+      "Zhe Quan*",
+      "Jiawei He",
+      "Bin Yao"
+    ],
+    "venue": "IJCAI",
+    "year": 2018,
+    "pdf_url": "https://www.ijcai.org/proceedings/2018/0575.pdf",
+    "code_url": "https://github.com/yuquanle/Sentence-similarity-modeling",
+    "abstract": "Sentence similarity modeling lies at the core of many natural language processing applications, and thus has received much attention. Owing to the success of word embeddings, recently, popular neural network methods have achieved sentence embedding, obtaining attractive performance. Nevertheless, most of them focused on learning semantic information and modeling it as a continuous vector, while the syntactic information of sentences has not been fully exploited. On the other hand, prior works have shown the benefits of structured trees that include syntactic information, while few methods in this branch utilized the advantages of word embeddings and another powerful technique ? attention weight mechanism. This paper makes the first attempt to absorb their advantages by merging these techniques in a unified structure, dubbed as ACV-tree. Meanwhile, this paper develops a new tree kernel, known as ACVT kernel, that is tailored for sentence similarity measure based on the proposed structure. The experimental results, based on 19 widely-used datasets, demonstrate that our model is effective and competitive, compared against state-of-the-art models.",
+    "doi": "10.24963/ijcai.2018/575",
+    "citation": {
+      "booktitle": "Proceedings of the Twenty-Seventh International Joint Conference on Artificial Intelligence",
+      "pages": "4137--4143"
+    },
+    "paper_url": "https://www.ijcai.org/proceedings/2018/575",
+    "image": "assets/images/publications/acv-tree.webp",
+    "image_alt": "An ACV-tree example with weighted word vectors at its leaves.",
+    "image_source": "https://www.ijcai.org/proceedings/2018/0575.pdf#page=3",
+    "image_credit": "IJCAI 2018 · Figure 3 · p. 3"
+  }
+]

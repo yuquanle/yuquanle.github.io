@@ -1,0 +1,21 @@
+<section id="publications">
+  <h2><span>📝</span> Publications</h2>
+  <div class="switch" role="group" aria-label="Filter publications" hidden>
+    <button data-mode="latest" aria-pressed="true">Latest</button>
+    <button data-mode="all">All (<span class="total"></span>)</button>
+    <button data-mode="first">First Author</button>
+    <button data-mode="corresponding">Corresponding Author</button>
+  </div>
+  <div id="filters" hidden>
+    <label><i data-icon="search"></i><input id="search" type="search" aria-label="Search publications by title, author, venue or DOI" placeholder="Search papers…"></label>
+    <select aria-label="Publication year" id="year"><option value="">All years</option></select>
+    <output id="count" aria-live="polite"></output>
+  </div>
+  <div id="papers" data-show-abstracts="false">
+    {% for paper in site.data.publications %}
+    <div data-paper="{{ paper | jsonify | escape }}"><strong>{{ paper.venue | escape }} {{ paper.year }}</strong> {{ paper.title | escape }} · {{ paper.authors | join: ', ' | escape }}</div>
+    {% endfor %}
+  </div>
+  <button id="view-all" hidden>View All Publications (<span class="total"></span>) <i data-icon="arrow"></i></button>
+  <small class="marks">† Equal contribution &nbsp; · &nbsp; * Corresponding author</small>
+</section>

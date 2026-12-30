@@ -1,0 +1,237 @@
+[
+  {
+    "id": "honors",
+    "title": "Honors and Awards",
+    "icon": "🥇",
+    "rows": [
+      {
+        "date": "2023.09",
+        "text": "Awarded by the China Scholarship Council (CSC)"
+      },
+      {
+        "date": "2018.11",
+        "text": "National Scholarship"
+      }
+    ],
+    "limit": 0,
+    "subtitle": "Scholarships"
+  },
+  {
+    "id": "experience",
+    "title": "Education",
+    "icon": "🎓",
+    "rows": [
+      {
+        "date": "2023.09 – 2024.09",
+        "text": "CSC visiting Ph.D. student, Nanyang Technological University, Singapore."
+      },
+      {
+        "date": "2021.09 – 2025.06",
+        "text": "Ph.D., Hunan University."
+      },
+      {
+        "date": "2016.06 – 2019.04",
+        "text": "Master, Hunan University, Hunan."
+      },
+      {
+        "date": "2012.09 – 2016.06",
+        "text": "Undergraduate, Nanchang University, Nanchang."
+      }
+    ],
+    "limit": 0,
+    "subtitle": ""
+  },
+  {
+    "id": "work",
+    "title": "Internships and Work Experience",
+    "icon": "💻",
+    "rows": [
+      {
+        "date": "2019.07 – 2021.09",
+        "text": "<a href=\"https://www.jd.com/\">JD AI Lab</a>, Beijing, China."
+      },
+      {
+        "date": "2018.07 – 2018.09",
+        "text": "<a href=\"https://research.cvte.com/?locale=en-US\">CVTE AI Lab</a>, Guangzhou, China."
+      }
+    ],
+    "limit": 0,
+    "subtitle": ""
+  },
+  {
+    "id": "talks",
+    "title": "Invited Talks",
+    "icon": "💬",
+    "rows": [
+      {
+        "date": "2022.10",
+        "text": "Legal charge prediction via bilinear attention network, CIKM, Atlanta, USA, Online."
+      },
+      {
+        "date": "2020.10",
+        "text": "BCTH: A Novel Text Hashing Approach via Bayesian Clustering, AACL, Online."
+      }
+    ],
+    "limit": 0,
+    "subtitle": ""
+  },
+  {
+    "id": "services",
+    "title": "Academic Services",
+    "icon": "📚",
+    "rows": [
+      {
+        "date": "",
+        "text": "IEEE Transactions on Neural Networks and Learning Systems"
+      },
+      {
+        "date": "",
+        "text": "IEEE/ACM Transactions on Audio, Speech, and Language Processing"
+      },
+      {
+        "date": "",
+        "text": "Expert Systems with Applications"
+      },
+      {
+        "date": "",
+        "text": "Artificial Intelligence Review"
+      },
+      {
+        "date": "",
+        "text": "Engineering Applications of Artificial Intelligence"
+      },
+      {
+        "date": "",
+        "text": "CAAI Transactions on Artificial Intelligence"
+      },
+      {
+        "date": "",
+        "text": "Neurocomputing"
+      },
+      {
+        "date": "",
+        "text": "The Web Conference (WWW)"
+      }
+    ],
+    "limit": 0,
+    "subtitle": "Conference and journal reviewer"
+  },
+  {
+    "id": "competitions",
+    "title": "Competitions",
+    "icon": "🏆",
+    "rows": [
+      {
+        "date": "2026",
+        "text": "第一届法律规则计算机表达-智能体赛道 优秀奖. (排名2)"
+      },
+      {
+        "date": "2025",
+        "text": "中国法律智能技术评测CAIL 2025-智能体模拟调解赛道 三等奖. (排名2)"
+      },
+      {
+        "date": "2023",
+        "text": "中国法律智能技术评测CAIL 2023-类案检索赛道 二等奖. (排名2)"
+      },
+      {
+        "date": "2022",
+        "text": "中国法律智能技术评测CAIL 2022-涉法舆情摘要赛道 三等奖. (排名2)"
+      },
+      {
+        "date": "2022",
+        "text": "中国法律智能技术评测CAIL 2022-司法考试赛道 三等奖. (排名1)"
+      },
+      {
+        "date": "2021",
+        "text": "中国法律智能技术评测CAIL 2021-论辩理解赛道 一等奖. (排名1)"
+      },
+      {
+        "date": "2021",
+        "text": "中国法律智能技术评测CAIL 2021-司法考试赛道 二等奖. (排名1)"
+      },
+      {
+        "date": "2021",
+        "text": "中国法律智能技术评测CAIL 2021-类案检索赛道 三等奖. (排名1)"
+      },
+      {
+        "date": "2020",
+        "text": "中国法研杯CAIL 2020-司法摘要赛道 三等奖. (排名2)"
+      },
+      {
+        "date": "2019",
+        "text": "中国法研杯CAIL 2019-相似案例匹配赛道 三等奖. (排名3)"
+      },
+      {
+        "date": "2018",
+        "text": "“AIIA”杯-国家电网-电力专业领域词汇挖掘 5st/451. (排名4)"
+      },
+      {
+        "date": "2018",
+        "text": "\"达观杯\"文本智能处理挑战赛 季军(4st/3131). (排名3). <a href=\"https://github.com/hecongqing/2018-daguan-competition\">Code</a>"
+      },
+      {
+        "date": "2015",
+        "text": "第七届全国大学生高等数学竞赛（非数学类）一等奖"
+      }
+    ],
+    "limit": 5,
+    "subtitle": ""
+  },
+  {
+    "id": "patents",
+    "title": "Patents",
+    "icon": "📑",
+    "rows": [
+      {
+        "date": "CN112380861B",
+        "text": "模型训练方法、装置及意图识别方法、装置 (排名1)"
+      },
+      {
+        "date": "CN112347760B",
+        "text": "意图识别模型的训练方法及装置、意图识别方法及装置 (排名1)"
+      },
+      {
+        "date": "CN112364664B",
+        "text": "意图识别模型的训练及意图识别方法、装置、存储介质 (排名1)"
+      },
+      {
+        "date": "CN107908502B",
+        "text": "一种基于大型系统拓扑结构的容错节点分配方法 (排名2)"
+      },
+      {
+        "date": "CN107844608B",
+        "text": "一种基于词向量的句子相似度比较方法 (排名2)"
+      },
+      {
+        "date": "CN108009013A",
+        "text": "针对分离约束背包问题的一种协同的并行邻域搜索方法 (排名3)"
+      },
+      {
+        "date": "CN112579746B",
+        "text": "获取文本对应的行为信息的方法和装置 (排名3)"
+      },
+      {
+        "date": "CN111368551B",
+        "text": "一种确定事件主体的方法和装置 (排名3)"
+      },
+      {
+        "date": "CN113535953B",
+        "text": "一种基于元学习的少样本分类方法 (排名3)"
+      },
+      {
+        "date": "CN114220417B",
+        "text": "一种意图识别方法、装置及相关设备 (排名3)"
+      },
+      {
+        "date": "CN114328921B",
+        "text": "一种基于分布校准的小样本实体关系抽取方法 (排名3)"
+      },
+      {
+        "date": "CN109033738B",
+        "text": "一种基于深度学习的药物活性预测方法 (排名4)"
+      }
+    ],
+    "limit": 4,
+    "subtitle": ""
+  }
+]

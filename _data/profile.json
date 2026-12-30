@@ -1,0 +1,15 @@
+{
+  "name": "Yuquan Le",
+  "chinese": "乐雨泉",
+  "position": "Lecturer",
+  "university": "Hunan Normal University",
+  "location": "Changsha, China",
+  "emails": ["yuquanle@hunnu.edu.cn", "leyuquan@hnu.edu.cn"],
+  "avatar": "assets/images/yuquan.jpg",
+  "scholar": "https://scholar.google.com/citations?user=GEVwy4sAAAAJ",
+  "github": "https://github.com/yuquanle",
+  "dblp": "https://dblp.org/pid/220/7267.html",
+  "orcid": "https://orcid.org/0000-0001-6283-9037",
+  "wechat": "https://mp.weixin.qq.com/s/d5ZurfqOXwIK-2WznGUOUw",
+  "blog": "https://ainlp.blog.csdn.net/?type=blog"
+}

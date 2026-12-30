@@ -1,0 +1,29 @@
+---
+layout: default
+permalink: /
+redirect_from:
+  - /about/
+  - /about.html
+---
+{% include intro.html %}
+<section id="news">
+  <h2><span>🔥</span> News</h2>
+  <ul class="rows" id="updates">
+    {% for item in site.data.news %}
+    <li data-date="{{ item.date | escape }}"><time datetime="{{ item.date | escape }}">{{ item.date | escape }}</time><div>{{ item.text | escape }} <strong>{{ item.venue | escape }}</strong>.</div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% include publications.html %}
+{% for group in site.data.academic %}
+<section id="{{ group.id | escape }}" data-limit="{{ group.limit }}">
+  <h2><span>{{ group.icon }}</span> {{ group.title | escape }}</h2>
+  <h3 class="subtitle">{{ group.subtitle | escape }}</h3>
+  <ul class="rows">
+    {% for row in group.rows %}
+    <li><span class="date">{{ row.date | escape }}</span><div>{{ row.text }}</div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% include visitors.html %}
