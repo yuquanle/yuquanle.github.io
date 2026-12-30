@@ -12,9 +12,9 @@ export function canRecord(url, client, until, now) {
 
 async function request(url, method) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4500);
+  const timer = setTimeout(() => controller.abort(), method==='POST'?15000:8000);
   try {
-    const response = await fetch(url, {...options, method, signal:controller.signal});
+    const response = await fetch(url, {...options, method, signal:controller.signal, keepalive:method==='POST'});
     if (!response.ok) throw Error('Statistics unavailable');
     if (method === 'GET') return await response.json();
   } finally {
@@ -22,46 +22,121 @@ async function request(url, method) {
   }
 }
 
-export function recordVisit(endpoint) {
-  if (!endpoint || window.top !== window.self || !canRecord(location, navigator, 0, Date.now())) return;
-  let timer;
-  function visible() {
-    clearTimeout(timer);
-    if (document.visibilityState !== 'visible') return;
-    timer = setTimeout(() => {
-      document.removeEventListener('visibilitychange', visible);
-      let until;
-      try { until = Number(localStorage.getItem(key)) } catch {}
-      const now = Date.now();
-      if (!canRecord(location, navigator, until, now)) return;
-      // Throttle even if a request fails. Never retry a write automatically.
-      try { localStorage.setItem(key, String(now + cooldown)) } catch {}
-      request(endpoint, 'POST').catch(() => {});
-    }, 1500);
+// Only race reads. If a POST reply is lost, a second write could count the same visit twice.
+export function createReader(endpoint, backup) {
+  let pending;
+  let expires=0;
+  async function probe(url) {
+    const data=await request(url,'GET');
+    normalizeStats(data,{});
+    return {url,data};
   }
-  document.addEventListener('visibilitychange', visible);
-  visible();
+  function findRoute() {
+    if (!backup || endpoint===backup) return probe(endpoint);
+    return new Promise((resolve,reject)=>{
+      let backupStarted=false;
+      let failures=0;
+      const fallback=()=>{
+        if (backupStarted) return;
+        backupStarted=true;
+        probe(backup).then(resolve,fail);
+      };
+      const timer=setTimeout(fallback,900);
+      function fail(error) {
+        clearTimeout(timer);
+        if (++failures===2) reject(error);
+        else fallback();
+      }
+      probe(endpoint).then(result=>{clearTimeout(timer);resolve(result)},fail);
+    });
+  }
+  return function read() {
+    if (!pending || Date.now()>=expires) {
+      expires=Date.now()+30000;
+      pending=findRoute().catch(error=>{pending=null;throw error});
+    }
+    return pending;
+  };
+}
+
+function blocked() {
+  let until;
+  try { until=Number(localStorage.getItem(key)) } catch {}
+  return !canRecord(location,navigator,until,Date.now());
+}
+
+export function recordVisit(read) {
+  if (window.top!==window.self || blocked()) return;
+  let timer, busy=false, attempts=0, done=false;
+  function stop() {
+    done=true;
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange',schedule);
+    window.removeEventListener('online',schedule);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!done && !busy && document.visibilityState==='visible')
+      timer=setTimeout(send,1500);
+  }
+  async function send() {
+    if (blocked() || attempts>=3) return stop();
+    if (document.visibilityState!=='visible' || navigator.onLine===false) return;
+    busy=true;
+    let route;
+    try {
+      ++attempts;
+      route=await read();
+    } catch {
+      busy=false;
+      if (attempts>=3) return stop();
+      if (document.visibilityState==='visible') timer=setTimeout(send,attempts===1?10000:45000);
+      return;
+    }
+    stop();
+    // Recheck after awaiting the network in case another tab won the race.
+    if (blocked()) return;
+    try { localStorage.setItem(key, String(Date.now()+cooldown)) } catch {}
+    await request(route.url,'POST').catch(()=>{});
+  }
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('online',schedule);
+  schedule();
 }
 
 export function normalizeStats(data, labels) {
   const {total, counts, updated} = data;
   if (!Number.isSafeInteger(total) || total < 0 || !counts || typeof counts !== 'object'
-      || Array.isArray(counts) || (total === 0 ? updated !== null : !/^\d{4}-\d{2}-\d{2}$/.test(updated)))
+      || Array.isArray(counts) || (total === 0 ? updated !== null : !/^\d{4}-\d{2}-\d{2}$/.test(updated)
+      || !Number.isFinite(Date.parse(updated)) || new Date(updated).toISOString().slice(0,10)!==updated))
     throw Error('Invalid aggregate');
   const points = [];
   let sum = 0;
   for (const [region, n] of Object.entries(counts)) {
     if (!/^[A-Z]{2}$/.test(region) || !Number.isSafeInteger(n) || n < 1) throw Error('Invalid region');
     sum += n;
-    if (labels[region]) points.push([region,...labels[region],n]);
+    const coords=labels?.[region];
+    if (Array.isArray(coords) && coords.length===2 && coords.every(Number.isFinite)
+        && Math.abs(coords[0])<=180 && Math.abs(coords[1])<=90) points.push([region,...coords,n]);
   }
   if (sum > total) throw Error('Invalid totals');
   return {total, updated, regions:Object.keys(counts).length, points};
 }
 
-export async function getVisitors(endpoint) {
-  if (location.origin !== production || !endpoint) return null;
+export function snapshotStats(raw) {
+  try {
+    const data=JSON.parse(raw);
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(data.captured) || !Number.isFinite(Date.parse(data.captured))) return null;
+    return {...normalizeStats(data,data.labels),captured:data.captured,labels:data.labels};
+  } catch {return null}
+}
+
+export async function getVisitors(read,saved) {
   const labels = new URL('../data/region-labels.json', import.meta.url);
-  const [data, places] = await Promise.all([request(endpoint,'GET'), request(labels,'GET').catch(() => ({}))]);
-  return normalizeStats(data, places);
+  const {data}=await read();
+  if (saved && (data.total<saved.total || data.updated<saved.updated)) return saved;
+  let places=saved?.labels || {};
+  if (Object.keys(data.counts).some(code=>!places[code]))
+    places=await request(labels,'GET').catch(()=>places);
+  return normalizeStats(data,places);
 }

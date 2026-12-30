@@ -14,6 +14,9 @@ from preview import build
 origin = 'https://yuquanle.github.io'
 endpoint = 'https://counter.invalid/views'
 markup = re.sub('data-endpoint="[^"]*"', 'data-endpoint="'+endpoint+'"', build().decode('utf8'))
+markup = re.sub('data-backup="[^"]*"', 'data-backup=""', markup)
+backup = 'https://alternate.invalid/views'
+saved = json.loads((ROOT/'_data/visitors.json').read_bytes())
 sample = dict(total=300, updated='2026-01-02', counts={'CN':160,'US':120,'JP':20})
 calls, errors, deferred = [], [], []
 
@@ -22,10 +25,14 @@ def intercept(route):
     req = route.request
     url = urlsplit(req.url)
     calls.append((req.method, req.url))
+    if req.url == backup:
+        return route.fulfill(json=sample,headers={'Access-Control-Allow-Origin':origin})
     if req.url == endpoint and req.method=='GET':
         headers = {'Access-Control-Allow-Origin':origin}
-        if mode == 'offline':
+        if mode in ('offline','missing','alternate'):
             return route.abort('internetdisconnected')
+        if mode == 'stale':
+            return route.fulfill(json=dict(total=0,counts={},updated=None),headers=headers)
         if mode == 'timeout':
             # The client must abandon this request on its own.
             return
@@ -39,7 +46,12 @@ def intercept(route):
         return route.fulfill(json=sample,headers=headers)
     if req.url.startswith(origin+'/') and req.method=='GET':
         if url.path=='/':
-            return route.fulfill(body=markup,content_type='text/html;charset=utf-8')
+            source=markup
+            if mode in ('late','manual','missing','online','alternate'):
+                source=re.sub('data-snapshot="[^"]*"','data-snapshot="{}"',source)
+            if mode=='alternate':
+                source=source.replace('data-backup=""','data-backup="'+backup+'"')
+            return route.fulfill(body=source,content_type='text/html;charset=utf-8')
         file=(ROOT/url.path.lstrip('/')).resolve()
         if file.is_relative_to(ROOT/'assets') and file.is_file():
             mime='text/javascript' if file.suffix=='.mjs' else mimetypes.guess_type(file)[0]
@@ -50,7 +62,7 @@ def intercept(route):
 
 with sync_playwright() as api:
     browser=api.chromium.launch(channel='chrome')
-    for mode in ['online','late','manual','limited','malformed','offline','timeout']:
+    for mode in ['online','late','manual','alternate','limited','malformed','offline','timeout','stale','missing']:
         calls.clear()
         page=browser.new_page(viewport={'width':390,'height':844}, reduced_motion='reduce')
         if mode in ('late','manual'):
@@ -62,9 +74,11 @@ with sync_playwright() as api:
         assert ('GET',endpoint) not in calls
         page.locator('#visitors').evaluate('s=>s.scrollIntoView()')
         expect(page.locator('canvas')).to_have_attribute('data-ready','true')
-        if mode=='online':
+        if mode in ('online','alternate'):
             expect(page.locator('#visits')).to_have_text('300')
             expect(page.locator('#countries')).to_have_text('3')
+            expect(page.locator('#visitors')).to_have_attribute('data-source','live')
+            assert calls.count(('GET',backup))==int(mode=='alternate')
         elif mode in ('late','manual'):
             page.wait_for_timeout(500)
             if mode=='manual':
@@ -81,9 +95,17 @@ with sync_playwright() as api:
               return false;
             }''')
             assert visible==(mode=='late'), (mode,visible)
-        else:
+        elif mode=='missing':
             expect(page.locator('#visit-note')).to_contain_text('temporarily unavailable',timeout=7000)
             expect(page.locator('#visit-stats')).to_be_hidden()
+        else:
+            expect(page.locator('#visitors')).to_have_attribute('data-source','snapshot',timeout=1500)
+            expect(page.locator('#visit-note')).to_contain_text('Snapshot')
+            expect(page.locator('#visits')).to_have_text(f"{saved['total']:,}")
+            expect(page.locator('#countries')).to_have_text(str(len(saved['counts'])))
+            if mode=='timeout':
+                page.wait_for_timeout(8200)
+                expect(page.locator('#visit-stats')).to_be_visible()
         assert calls.count(('GET',endpoint))==1
         page.click('#view-all')
         expect(page.locator('.publication')).to_have_count(len(json.loads((ROOT/'_data/publications.json').read_bytes())))

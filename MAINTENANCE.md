@@ -104,6 +104,7 @@ node --test tests/*.test.mjs
 $env:PYTHONPATH = (Resolve-Path ../work/testlib).Path
 py -3 -X utf8 tests/browser.py
 py -3 -X utf8 tests/visitors-browser.py
+py -3 -X utf8 tests/snapshot.py
 ```
 
 在有 Ruby 和 Bundler 的电脑上，可以运行 `powershell -ExecutionPolicy Bypass -File tools/jekyll-build.ps1` 执行真实 Jekyll 构建。当前开发机没有 Ruby、Bundler 或 Jekyll，因此本次未执行该命令。
@@ -125,9 +126,9 @@ py -3 -X utf8 tests/visitors-browser.py
 
 GitHub Pages 继续托管主页。Cloudflare 免费版只处理访客统计。配置入口是 `_config.yml` 中的 `visitor_endpoint`。留空后停止统计请求。若永久关闭统计，同时在 Cloudflare 停用该 Worker。
 
-- 只有正式主页在前台连续可见 1.5 秒后才发送一次无正文的 POST。浏览器在本地保存 30 分钟的过期时间，不生成设备 ID。重复刷新通常只记一次。用户禁用本地存储时去重可能失效。已开启 DNT、GPC、自动化浏览器、嵌入框架、本地预览和其他项目子路径均不计数。
+- 只有正式主页在前台连续可见 1.5 秒后才开始计数。先用 GET 选出能返回有效数据的入口。主入口不通或慢于 900 毫秒时，如果配置了备用入口 `visitor_backup`，会并行尝试备用入口。读取失败不写冷却时间，页面仍打开时最多尝试三轮，断网后恢复连接也能触发重试。选定可用地址后只发一次无正文的 POST，不向两条线路同时上报。若写入请求已发出但响应丢失，无法断定服务器是否已计数，为防止重复不自动重发。浏览器在本地保存 30 分钟的过期时间，不生成设备 ID。重复刷新通常只记一次。用户禁用本地存储时去重可能失效。已开启 DNT、GPC、自动化浏览器、嵌入框架、本地预览和其他项目子路径均不计数。
 - 统计口径为记录到的访问次数，无法精确识别独立访客。Cloudflare 处理网络连接并提供国家或地区代码，统计应用不读取或保存原始 IP、设备信息、访问路径或个人身份。工作人员不要开启请求日志。只读 GET 返回总数、最近更新的 UTC 日期和地区计数。未知地区仅计入总数。
-- 地球仪接近视口时才加载。光点是 Natural Earth 地图标签的近似位置。区域标签缺失时只计入统计，不绘制虚假光点。统计不可用时保留可旋转地球并显示简短说明，不使用演示值。
+- 地球仪接近视口时才加载。光点是 Natural Earth 地图标签的近似位置。区域标签缺失时只计入统计，不绘制虚假光点。页面直接包含最近一次有效汇总和对应的地区坐标，即使外部接口完全不通，也能显示带有 UTC 快照时间的统计与光点。实时数据有效且未回退时自动替换快照。实时与快照均不可用时才显示暂时不可用。
 - Worker 限定写请求来源为正式主页，检查请求路径和载荷。每个 Cloudflare 边缘节点每分钟限约 45 次写入请求。数据库用一条原子 SQL 将每日有效计数限制在 25,000 次，按 UTC 自然日复位。读请求通常缓存 5 分钟，空数据缓存 15 秒。D1 只有一行，按地区累加数字，不按访问添加历史记录。
 - 防护可降低误计和数据库消耗，无法消除恶意请求，也不保证唯一性或可用性。请求到达 Worker 即可能消耗请求额度。超限、禁用脚本或网络拦截会少计。检查 [Workers 免费额度](https://developers.cloudflare.com/workers/platform/pricing/) 和 [D1 免费额度](https://developers.cloudflare.com/d1/platform/pricing/)，不自动开通付费服务。
 - 修改主页内容无需重新发布 Worker。仅修改统计后端时才需在 Cloudflare 官方 Wrangler 中使用已授权账号。源文件为 `tools/visitors/worker.mjs`，表结构为 `schema.sql`。把同目录的 `wrangler.example.json` 复制为本地 `wrangler.json`，填写已有 D1 数据库的 ID，保留原库和绑定。仅初次建库需执行初始化，不能用测试数据覆盖生产数据。
@@ -140,3 +141,11 @@ wrangler deploy --config tools/visitors/wrangler.json
 ```
 
 仅用 GET 核对统计接口。禁止使用真实 POST 做压测。测试使用 `tests/visitors-worker.test.mjs` 中的内存 SQLite 或 Wrangler 本地模式。开启浏览器的自动化测试使用 `tests/visitors-browser.py`，它拦截全部网络请求并在隔离环境内模拟正常、限流、错误数据、断网和超时。
+
+## 自动更新访客快照
+
+`_data/visitors.json` 来源为正式接口的公开汇总，由 `.github/workflows/visitors.yml` 每 4 小时检查一次，实际时间受 GitHub 调度影响。只在统计内容变化时提交并显式请求 GitHub Pages 重建。发布仍由 main 分支根目录的 Jekyll 负责。脚本拒绝非法数据、未来日期和计数倒退。快照标注的 UTC 时间是上次保存时间，Last updated 是最近一次计数的日期。
+
+- 在仓库 Actions 的 Refresh visitor snapshot 中选择 Run workflow 可以手动刷新并请求重建。工作流只使用 GitHub 提供的短期授权，无需个人令牌。长期无提交的公开仓库可能暂停定时任务，届时在 Actions 重新启用。
+- 本地手工执行 `py -3 -X utf8 tools/visitors/snapshot.py` 只获取汇总，不会上报访问。正式发布前先同步远程 main。快照可能已经由机器人更新，不要用更旧的本地文件覆盖它。
+- 如果上报网络长期无法访问统计服务，快照仅帮助显示，无法恢复没有送达的访问次数。浏览器测试应分别检查断网快照、恢复实时数据、重复刷新和受限网络。

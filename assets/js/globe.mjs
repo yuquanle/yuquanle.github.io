@@ -68,7 +68,7 @@ function graticule() {
   return lines;
 }
 
-export async function mount(section,regionalPoints) {
+export async function mount(section) {
   const canvas=section.querySelector('canvas'), ctx=canvas.getContext('2d');
   const control=section.querySelector('#rotate');
   const geo=await fetch(new URL('../data/land-110m.json',import.meta.url)).then(r=>r.json());
@@ -182,14 +182,14 @@ export async function mount(section,regionalPoints) {
   sync();
   draw();
   canvas.dataset.ready='true';
-  const regions=await regionalPoints;
-  points=regions.map(([,lon,lat,weight])=>[vector(lon,lat),weight]);
-  // The animation may already be running while the network response arrives.
-  // Start facing a real marker, without overriding a manual pan or pause.
-  if (regions.length && !userMoved) {
-    const focus=regions.reduce((best,next)=>next[3]>best[3]?next:best);
-    turn=focus[1]-12;
-    tilt=Math.min(48,Math.max(-48,focus[2]*.7));
-  }
-  draw();
+  return regions=>{
+    // Replacing a snapshot with live data must not interrupt rotation or a manual pan.
+    if (regions.length && !points.length && !userMoved) {
+      const focus=regions.reduce((best,next)=>next[3]>best[3]?next:best);
+      turn=focus[1]-12;
+      tilt=Math.min(48,Math.max(-48,focus[2]*.7));
+    }
+    points=regions.map(([,lon,lat,weight])=>[vector(lon,lat),weight]);
+    draw();
+  };
 }

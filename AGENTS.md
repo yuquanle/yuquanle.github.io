@@ -9,7 +9,7 @@
 - 数据均为 UTF-8 JSON，Jekyll 原生读取。新增论文只在 `_data/publications.json` 增加一条，逐个录入完整作者和标记，保留原序。以公开原文或本人提供的明确贡献标记为准，通讯身份不可依据署名位置判断。没有确证的资源或引用字段留空或省略，并在核查记录中注明。
 - 新增动态写入 `_data/news.json`，使用 YYYY-MM。修改身份和联系方式用 `_data/profile.json`，按优先顺序填写 emails 数组，长简介用 `_includes/intro.html`。荣誉、教育、工作、报告、审稿、竞赛、专利在 `_data/academic.json`。
 - 论文图放在 `assets/images/publications/`，填写 image、image_alt、image_source、image_credit，检查 Latest、First Author 和 Corresponding Author 的缩略图和大图。All 只保留紧凑文字。论文详情或会议议程放在标题链接，操作区按需提供 Paper、Code、Project、BibTeX。Paper 优先直达 PDF，其次打开论文详情。缺少官方入口时保留灰色不可点击的 Paper 状态，不制造虚假链接。Project 只用于独立项目页。保留摘要数据，默认隐藏全部 Abstract 按钮。不要将别的论文的框架图移用到此处。
-- 样式位于 `assets/css/main.css`，排序和 BibTeX 位于 `assets/js/core.mjs`，展示位于 `publications.mjs`。统计数据适配器 `visitors.mjs` 和绘图 `globe.mjs` 分离。仅正式站向已授权的 Cloudflare Worker 上报无正文访问请求。本地预览、自动化测试不得写入正式统计。禁止提交任何 Wrangler 凭据或本地配置。
+- 样式位于 `assets/css/main.css`，排序和 BibTeX 位于 `assets/js/core.mjs`，展示位于 `publications.mjs`。统计数据适配器 `visitors.mjs` 和绘图 `globe.mjs` 分离。仅正式站向已授权的 Cloudflare Worker 上报无正文访问请求。本地预览、自动化测试不得写入正式统计。禁止提交任何 Wrangler 凭据或本地配置。快照由 GitHub Actions 自动刷新，发布时先同步 main，避免覆盖远端较新的 _data/visitors.json。不要手填统计值。
 
 ## 每次更新后
 

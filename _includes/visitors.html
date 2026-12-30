@@ -1,4 +1,5 @@
-<section id="visitors" data-endpoint="{{ site.visitor_endpoint | escape }}">
+<section id="visitors" data-endpoint="{{ site.visitor_endpoint | escape }}" data-backup="{{ site.visitor_backup | escape }}"
+         data-snapshot="{{ site.data.visitors | jsonify | escape }}">
   <h2><span>🌍</span> Visitors</h2>
   <div class="world">
     <div class="sphere">
@@ -15,8 +16,8 @@
       <small id="globe-help">Drag the globe or use the arrow keys to explore.</small>
       <details class="visit-info">
         <summary>How visits are counted</summary>
-        <p>Repeat views in this browser are normally counted once per 30 minutes. Counts may take up to five minutes to refresh. We respect Do Not Track and Global Privacy Control.</p>
-        <p>Cloudflare provides an approximate country or region. Only aggregate counts and the update date are saved. Dots mark regions, not individual locations.</p>
+        <p>Visits are counted at most once per 30 minutes in most browsers. We respect Do Not Track and Global Privacy Control.</p>
+        <p>Dots show approximate regions from Cloudflare. We save aggregate counts and dates. If live data is unavailable, the last published snapshot is shown.</p>
       </details>
     </div>
   </div>

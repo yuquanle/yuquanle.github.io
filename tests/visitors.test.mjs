@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {canRecord, normalizeStats, recordVisit} from '../assets/js/visitors.mjs';
+import {canRecord, normalizeStats, recordVisit,createReader,snapshotStats} from '../assets/js/visitors.mjs';
 
 const url = new URL('https://yuquanle.github.io/#publications');
 test('Only normal visits to the production homepage count', () => {
@@ -13,11 +13,11 @@ test('Only normal visits to the production homepage count', () => {
   assert.equal(canRecord(url, {}, 3000, 3000),true);
 });
 
-test('A refresh reuses a local expiry only. Requests have no body, credentials or referrer', async t => {
+test('Unreachable routes remain retryable. A confirmed route gets one bodyless POST even when its response is lost', async t => {
   const values = new Map();
   const seen = [];
   const env = {
-    location:url, window:{}, navigator:{}, document:{visibilityState:'visible',addEventListener(){},removeEventListener(){}},
+    location:url, window:new EventTarget(), navigator:{}, document:{visibilityState:'visible',addEventListener(){},removeEventListener(){}},
     localStorage:{getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)},
     fetch:async (target,options)=>{seen.push({target,options});return {ok:false}}
   };
@@ -28,11 +28,18 @@ test('A refresh reuses a local expiry only. Requests have no body, credentials o
   }
   t.mock.timers.enable({apis:['setTimeout']});
   const endpoint='https://example.org/views';
-  recordVisit(endpoint);
+  let checks=0;
+  const read=async()=>{if(!checks++) throw Error('offline');return {url:endpoint}};
+  recordVisit(read);
   t.mock.timers.tick(1499);
   assert.equal(seen.length,0);
   t.mock.timers.tick(1);
-  recordVisit(endpoint);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(values.size,0);
+  assert.equal(seen.length,0);
+  t.mock.timers.tick(10000);
+  await new Promise(resolve=>setImmediate(resolve));
+  recordVisit(read);
   t.mock.timers.tick(30000);
   assert.equal(seen.length,1);
   assert.equal(values.size,1);
@@ -43,6 +50,28 @@ test('A refresh reuses a local expiry only. Requests have no body, credentials o
   assert.equal(options.body,undefined);
   assert.equal(options.credentials,'omit');
   assert.equal(options.referrerPolicy,'no-referrer');
+  assert.equal(options.keepalive,true);
+});
+
+test('Concurrent display and report probes share a read. A failed primary uses the alternate URL', async t=>{
+  const hit=[];
+  const data={total:5,updated:'2026-01-01',counts:{CN:3}};
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    hit.push([url,init.method]);
+    if(url==='primary') throw Error('unreachable');
+    return Response.json(data);
+  });
+  const read=createReader('primary','backup');
+  const [a,b]=await Promise.all([read(),read()]);
+  assert.equal(a.url,'backup');
+  assert.equal(a,b);
+  assert.deepEqual(hit,[['primary','GET'],['backup','GET']]);
+});
+
+test('Bad snapshot fields cannot generate a displayed record',()=>{
+  for (const raw of ['{}','null','bad json',undefined,JSON.stringify({
+    total:0,updated:null,counts:{US:2},captured:'2026-01-01T00:00Z'
+  })]) assert.equal(snapshotStats(raw),null);
 });
 
 test('Missing regional data never creates a fake dot, total or unique count', () => {
