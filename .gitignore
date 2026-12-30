@@ -6,3 +6,4 @@ vendor/
 __pycache__/
 *.log
 *.pyc
+/checks/

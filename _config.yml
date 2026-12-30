@@ -12,6 +12,7 @@ exclude:
   - Gemfile.lock
   - tools
   - tests
+  - checks
   - start-preview.cmd
   - AGENTS.md
   - MAINTENANCE.md

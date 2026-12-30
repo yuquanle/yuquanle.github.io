@@ -53,7 +53,7 @@ def probe(url: str, timeout: float) -> tuple[str, str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=Path("checks/external-links.txt"))
+    parser.add_argument("--output", type=Path, default=ROOT.parent / "checks" / "external-links.txt")
     parser.add_argument("--timeout", type=float, default=15)
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()

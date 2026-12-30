@@ -55,6 +55,9 @@ def migration(archive, papers):
 
 
 if __name__=='__main__':
+    # Keep generated local reports out of both the repository and Pages.
+    assert '/checks/' in (ROOT/'.gitignore').read_text(encoding='utf8').splitlines()
+    assert '  - checks' in (ROOT/'_config.yml').read_text(encoding='utf8').splitlines()
     parser=argparse.ArgumentParser()
     parser.add_argument('--archive',type=Path)
     args=parser.parse_args()

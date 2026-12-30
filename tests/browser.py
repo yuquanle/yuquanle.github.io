@@ -1,4 +1,4 @@
-"""Browser acceptance tests, run against the local preview only."""
+"""Acceptance tests on localhost, or read-only on the published homepage."""
 import argparse
 import json
 from pathlib import Path
@@ -9,12 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / '_data/publications.json').read_bytes())
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, default=4186)
-parser.add_argument('--output', type=Path, default=ROOT.parent / 'checks')
+parser.add_argument('--live', action='store_true', help='Check the public site without recording visits')
+parser.add_argument('--output', type=Path)
 parser.add_argument('--channel', default='chrome')
 arg = parser.parse_args()
-out = arg.output
+out = arg.output or ROOT.parent / ('checks/live' if arg.live else 'checks')
 out.mkdir(exist_ok=True, parents=True)
-origin = f'http://localhost:{arg.port}/'
+origin = 'https://yuquanle.github.io/' if arg.live else f'http://localhost:{arg.port}/'
 errors, report = [], []
 
 
@@ -45,12 +46,12 @@ def nav(target):
 
 
 def setup(page):
-    page.set_default_timeout(4500)
+    page.set_default_timeout(20000 if arg.live else 4500)
     page.on('pageerror', lambda e:errors.append(str(e)))
     page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
     page.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
     def route(r):
-        if r.request.url.startswith(origin):
+        if r.request.url.startswith(origin) and r.request.method in ('GET','HEAD'):
             r.continue_()
         else:
             errors.append('Remote request '+r.request.url)
@@ -280,15 +281,16 @@ def run():
         response=route.fetch()
         sample=''.join(f'<li data-date="2030-0{m}">fixture</li>' for m in (1,3,2))
         route.fulfill(response=response,body=response.text().replace('<ul class="rows" id="updates">','<ul class="rows" id="updates">'+sample))
-    page.route(origin,extra_news)
-    page.goto(origin)
-    expect(page.locator('#news li:visible')).to_have_count(5)
-    assert page.locator('#news li').first.get_attribute('data-date')=='2030-03'
-    page.click('#news .fold')
-    expect(page.locator('#news li:visible')).to_have_count(len(news)+3)
-    page.click('#news .fold')
-    expect(page.locator('#news li:visible')).to_have_count(5)
-    page.unroute(origin,extra_news)
+    if not arg.live:
+        page.route(origin,extra_news)
+        page.goto(origin)
+        expect(page.locator('#news li:visible')).to_have_count(5)
+        assert page.locator('#news li').first.get_attribute('data-date')=='2030-03'
+        page.click('#news .fold')
+        expect(page.locator('#news li:visible')).to_have_count(len(news)+3)
+        page.click('#news .fold')
+        expect(page.locator('#news li:visible')).to_have_count(5)
+        page.unroute(origin,extra_news)
     page.emulate_media(reduced_motion='no-preference')
     page.goto(origin+'#-publications')
     page.wait_for_timeout(750)
@@ -319,7 +321,7 @@ with sync_playwright() as p:
             raise
         finally:
             context.close()
-    results={'chrome':browser.version,'pages':report,'errors':errors}
+    results={'origin':origin,'chrome':browser.version,'pages':report,'errors':errors}
     (out/'results.json').write_text(json.dumps(results,indent=2),encoding='utf-8')
     browser.close()
     assert not errors, errors
