@@ -1,10 +1,10 @@
 {
-  "total": 2,
+  "total": 5,
   "updated": "2026-12-30",
   "counts": {
-    "US": 2
+    "US": 5
   },
-  "captured": "2026-12-30T12:24Z",
+  "captured": "2026-12-30T22:15Z",
   "labels": {
     "US": [
       -97.48,
