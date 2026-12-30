@@ -1,6 +1,7 @@
 import {newsList} from './core.mjs';
 import {icon,$,$$,copy,fold} from './ui.mjs';
 import {publications} from './publications.mjs';
+import {recordVisit, getVisitors} from './visitors.mjs';
 
 $$('[data-icon]').forEach(node=>node.replaceWith(icon(node.dataset.icon)));
 $$('.copy-email').forEach(btn=>{
@@ -111,15 +112,40 @@ locate();
 addEventListener('hashchange',()=>{if(aliases[location.hash.slice(1)]) locate()});
 highlight();
 
+const visitors=$('#visitors');
+const endpoint=visitors.dataset.endpoint;
+recordVisit(endpoint);
+async function showVisits() {
+  const note=$('#visit-note');
+  try {
+    const stats=await getVisitors(endpoint);
+    if (!stats) {
+      note.textContent=endpoint?'Local preview. Visits are not counted.':'Visitor statistics are paused.';
+      return [];
+    }
+    for (const [id,value] of Object.entries({visits:stats.total,countries:stats.regions,updated:stats.updated})) {
+      const field=$('#'+id);
+      if (value==null) field.parentElement.hidden=true;
+      else field.textContent=value.toLocaleString('en-US');
+    }
+    note.textContent=stats.points.length ? 'Visits by country or region' : 'Homepage visits';
+    $('#visit-stats').hidden=false;
+    return stats.points;
+  } catch {
+    note.textContent='Visitor statistics are temporarily unavailable.';
+    return [];
+  }
+}
 const lazy=new IntersectionObserver(async entries=>{
   if (!entries.some(e=>e.isIntersecting)) return;
   lazy.disconnect();
+  const points=showVisits();
   try {
     const {mount}=await import('./globe.mjs');
-    await mount($('#visitors'));
+    await mount(visitors,points);
   } catch {
-    $('.demo').textContent='The demo globe is unavailable. No visitors are tracked.';
-    $('#rotate').hidden=true;
+    $('.sphere').hidden=true;
+    $('#globe-help').textContent='The globe is temporarily unavailable.';
   }
 },{rootMargin:'450px'});
-lazy.observe($('#visitors'));
+lazy.observe(visitors);

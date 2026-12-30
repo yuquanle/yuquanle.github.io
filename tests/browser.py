@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,7 @@ arg = parser.parse_args()
 out = arg.output or ROOT.parent / ('checks/live' if arg.live else 'checks')
 out.mkdir(exist_ok=True, parents=True)
 origin = 'https://yuquanle.github.io/' if arg.live else f'http://localhost:{arg.port}/'
+endpoint = re.search(r'^visitor_endpoint: "([^"]*)"',(ROOT/'_config.yml').read_text('utf-8'),re.M)[1]
 errors, report = [], []
 
 
@@ -51,7 +53,7 @@ def setup(page):
     page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
     page.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
     def route(r):
-        if r.request.url.startswith(origin) and r.request.method in ('GET','HEAD'):
+        if (r.request.url.startswith(origin) or (arg.live and r.request.url == endpoint)) and r.request.method in ('GET','HEAD'):
             r.continue_()
         else:
             errors.append('Remote request '+r.request.url)
@@ -231,7 +233,20 @@ def run():
             fits(anchor)
     expect(page.locator('canvas')).to_have_attribute('data-ready','true')
     fits('visitors')
-    assert page.locator('#visits').inner_text()!='—'
+    expect(page.locator('#visitors')).not_to_contain_text('Demo')
+    if arg.live:
+        assert urlsplit(endpoint).scheme=='https'
+        expect(page.locator('#visit-stats')).to_be_visible(timeout=8000)
+        expect(page.locator('#visits')).to_have_text(re.compile(r'^[\d,]+$'))
+        expect(page.locator('#countries')).to_have_text(re.compile(r'^\d+$'))
+    else:
+        expect(page.locator('#visit-stats')).to_be_hidden()
+        expect(page.locator('#visit-note')).to_contain_text('Local preview')
+    page.click('.visit-info summary')
+    expect(page.locator('.visit-info p').first).to_be_visible()
+    fits('visitor privacy')
+    page.click('.visit-info summary')
+    page.locator('#visitors').evaluate("s=>s.scrollIntoView({block:'start'})")
     page.mouse.move(2,2)
     if width in (1440,390):shot('globe-'+str(width))
     globe=page.locator('canvas')

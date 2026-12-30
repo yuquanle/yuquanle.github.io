@@ -1,4 +1,3 @@
-import {getVisitors} from './visitors.mjs';
 import {icon} from './ui.mjs';
 const rad=Math.PI/180;
 const {sin,cos}=Math;
@@ -69,19 +68,12 @@ function graticule() {
   return lines;
 }
 
-export async function mount(section) {
+export async function mount(section,regionalPoints) {
   const canvas=section.querySelector('canvas'), ctx=canvas.getContext('2d');
   const control=section.querySelector('#rotate');
-  const [geo,stats]=await Promise.all([
-    fetch(new URL('../data/land-110m.json',import.meta.url)).then(r=>r.json()),getVisitors()
-  ]);
+  const geo=await fetch(new URL('../data/land-110m.json',import.meta.url)).then(r=>r.json());
   const land=coast(geo), grid=graticule();
-  const points=stats.points.map(([,lon,lat,weight])=>[vector(lon,lat),weight]);
-  for (const [id,val] of Object.entries({visits:stats.total,unique:stats.unique,countries:stats.regions,updated:stats.updated})) {
-    const field=section.querySelector('#'+id);
-    if (val==null) field.parentElement.hidden=true;
-    else field.textContent=val.toLocaleString('en-US');
-  }
+  let points=[];
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let turn=104, tilt=24, drag, visible=false, playing=!motion.matches;
   let frame=0, previous=0;
@@ -127,7 +119,7 @@ export async function mount(section) {
     for (const [v,w] of points) {
       const [x,y,z]=project(v);
       if(z<.035)continue;
-      const r=(2+Math.sqrt(w)*.12)*Math.min(1,z*5);
+      const r=Math.min(6,2.4+Math.log10(w)*.88)*Math.min(1,z*5);
       const halo=ctx.createRadialGradient(x,y,0,x,y,r*3.4);
       halo.addColorStop(0,'#ff9145cf');halo.addColorStop(1,'#ff964000');
       ctx.fillStyle=halo;ctx.beginPath();circle(x,y,r*3.4);ctx.fill();
@@ -188,4 +180,8 @@ export async function mount(section) {
   sync();
   draw();
   canvas.dataset.ready='true';
+  const regions=await regionalPoints;
+  points=regions.map(([,lon,lat,weight])=>[vector(lon,lat),weight]);
+  if (regions.length && !drag && turn===104 && tilt===24) turn=regions.slice().sort((a,b)=>b[3]-a[3])[0][1];
+  draw();
 }

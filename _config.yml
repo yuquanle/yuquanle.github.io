@@ -1,6 +1,7 @@
 title: Yuquan Le (乐雨泉)
 url: "https://yuquanle.github.io"
 baseurl: ""
+visitor_endpoint: "https://yuquanle-homepage-visits.yuquanle.workers.dev/views"
 repository: yuquanle/yuquanle.github.io
 encoding: utf-8
 timezone: Asia/Shanghai

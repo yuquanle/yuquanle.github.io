@@ -77,7 +77,7 @@ ECAI [会议预印本](https://ecai2020.eu/papers/98_paper.pdf)的 TLS 证书在
 
 用原站署名作为展示基线，结合 [DBLP](https://dblp.org/pid/220/7267.html)、出版方、项目页及 [Crossref REST](https://api.crossref.org/works) 的作品查询核对。Crossref 查询参数为 query.bibliographic 取标题、query.author 取 Yuquan Le、rows 取 3，部分改用已知 DOI 查询或用 DeepTaxon 标题独查。核对标题、作者及载体后再采用相关记录。不同版本可能存在卷期年份差异。IEEE、ACM、Elsevier、Springer 和 OpenReview 部分页面在自动请求中返回挑战页、限流或超时，保留有原站或书目来源支持的链接，未保证所有外部网页可在所有网络无障碍访问。
 
-预览未引入 CDN、计数器、地图 SDK、Scholar 爬虫或分析脚本。统计数字与区域点全部来自固定演示文件。检查结果见本地 checks 目录。原版部署机制依据仓库中 Jekyll 配置、没有自定义 Actions 部署脚本的压缩包以及 [main 的 Pages 成功记录](https://github.com/yuquanle/yuquanle.github.io/actions)，未读取私有设置。未实际在 GitHub 构建或部署。
+GitHub Pages 通过 main 分支自动发布。检查报告保留在本地，上线时排除 checks 目录。访客统计使用 Cloudflare Workers 与 D1 支持的汇总接口，未引入第三方脚本。已删除旧演示数据。正式站与预览环境的区别见 [维护手册](MAINTENANCE.md)。地球仪使用 Natural Earth 的 [国家和地区](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson) 和 [地图单元](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_map_units.geojson) 标签坐标，按 ISO_A2_EH 取对应的 LABEL_X 和 LABEL_Y 并保留两位小数。每个地区只画一个点。
 
 本次补充了 canonical、Open Graph、Twitter Card、Schema.org Person、favicon 和 robots.txt。正式 sitemap 继续由 `_config.yml` 中的 `jekyll-sitemap` 插件生成。当前开发机未安装 Ruby、Bundler 或 Jekyll，真实 Jekyll 构建需在具备该环境的电脑上运行 `tools/jekyll-build.ps1`。
 

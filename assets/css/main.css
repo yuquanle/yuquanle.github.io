@@ -186,13 +186,15 @@ html:has(dialog[open]) { overflow:hidden }
   background:var(--heading); color:var(--bg); padding:7px 16px; border-radius:5px; font-size:14px; z-index:9 }
 
 /* Visitors */
-h2 small { color:var(--link); font-size:13px; border:1px solid var(--strong-line); padding:1px 7px; border-radius:4px; letter-spacing:0 }
 .world { display:grid; grid-template-columns:45% 1fr; gap:5%; align-items:center; font-size:15px; padding:8px 0 18px }
 .sphere { max-width:320px; width:100%; position:relative; margin:auto }
 canvas { width:100%; aspect-ratio:1; height:auto; display:block; cursor:grab; touch-action:pan-y; border-radius:50% }
 canvas:active { cursor:grabbing }
 #rotate { position:absolute; right:0; bottom:0; width:32px; height:32px }
-.demo { font-weight:600 }
+#visit-note { font-weight:600; color:var(--heading) }
+.visit-info { margin-top:8px; color:var(--muted); font-size:13.5px }
+.visit-info summary { cursor:pointer; color:var(--link); width:fit-content }
+.visit-info p { margin:6px 0 }
 dl { margin:12px 0 }
 dl div { display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line) }
 dd { font-variant-numeric:tabular-nums; font-weight:600; color:var(--heading) }

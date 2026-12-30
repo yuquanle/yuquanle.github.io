@@ -27,7 +27,7 @@ py -3 -X utf8 tools/preview.py --port 4186
 | 各主题、断点和排版 | `assets/css/main.css` |
 | 导航与主题、图标与复制、论文交互 | `assets/js/site.mjs`、`ui.mjs`、`publications.mjs` |
 | 排序、筛选、作者识别、BibTeX | `assets/js/core.mjs` |
-| 访客演示和地图 | `_includes/visitors.html`、`assets/js/visitors.mjs`、`globe.mjs`、`assets/data/` |
+| 访客统计和地图 | `_includes/visitors.html`、`assets/js/visitors.mjs`、`globe.mjs`、`assets/data/` |
 | 本地预览、检查工具和测试 | `tools/`、`tests/` |
 | 数据核查与缺项 | [AUDIT.md](AUDIT.md) |
 
@@ -86,12 +86,12 @@ Latest、First Author、Corresponding Author 共用同一张图，宽屏左图�
 
 ## 运行验证
 
-在本项目目录运行以下命令。前两项只需 Python，逻辑测试需 Node 18 或更新版本。
+在本项目目录运行以下命令。前两项只需 Python，全部逻辑测试需 Node 24 或更新版本，使用内置 SQLite。
 
 ```powershell
 py -3 -X utf8 tools/preview.py --check
 py -3 -X utf8 tools/verify.py
-node --test tests/core.test.mjs
+node --test tests/*.test.mjs
 ```
 
 可运行 `python tools/check_external_links.py --output ../checks/external-links.txt` 检查论文、图片、代码和个人资料链接。部分出版方会限制自动请求，报告会保留状态，`--strict` 适合在网络稳定时用于 CI。
@@ -103,23 +103,40 @@ node --test tests/core.test.mjs
 ```powershell
 $env:PYTHONPATH = (Resolve-Path ../work/testlib).Path
 py -3 -X utf8 tests/browser.py
+py -3 -X utf8 tests/visitors-browser.py
 ```
 
 在有 Ruby 和 Bundler 的电脑上，可以运行 `powershell -ExecutionPolicy Bypass -File tools/jekyll-build.ps1` 执行真实 Jekyll 构建。当前开发机没有 Ruby、Bundler 或 Jekyll，因此本次未执行该命令。
 
 在其他工作空间可用 `py -3 -m pip install playwright` 安装测试依赖，然后直接运行 tests/browser.py。用 `--port 4187` 指定其他端口，`--output 路径` 指定截图位置。默认输出在上级 checks 目录。测试会在浏览器内临时注入额外新闻，项目的新闻数据不变。回归案例使用 BCTH、TPVEPR 和 2024 年法律论文等真实条目，若删除样本，需同步调整测试用例。
 
-## 未来正式发布
+## GitHub Pages 发布和验收
 
-本地预览器覆盖当前页面所用的 include、for、变量、join、escape 和 jsonify。它不生成 sitemap，不执行 Ruby 插件，也不验证 GitHub Pages 的实际构建。此版本没有在远程执行任何操作。
+本地预览器覆盖当前页面所用的 include、for、变量、join、escape 和 jsonify。它不生成 sitemap，不执行 Ruby 插件，也不验证 GitHub Pages 的实际构建。正式构建以 GitHub Pages 的结果为准。
 
-1. 先处理 [核查清单](AUDIT.md) 中的姓名、年份、历史信息和图片授权。决定是否隐藏整个 Visitors 区，或接入经本人同意的真实汇总数据。隐藏时同时移除 index 中的 visitors 引用、导航入口和 site.mjs 中的懒加载观察器。保留演示时不可删除 Demo 提示。
+1. 检查 [核查清单](AUDIT.md)，确认要发布的改动。生成的报告和截图保留在上级 checks 目录。发布前运行 `git ls-files checks`，输出应为空。不要向 Git 提交 wrangler.json、.wrangler、账号配置、密钥和测试数据库。
 2. 可在装有 Ruby 和 Bundler 的本地环境运行 `bundle install` 和 `bundle exec jekyll build --trace`，然后 `bundle exec jekyll serve --port 4187` 复测。检查根路径、about 历史重定向、sitemap、移动端和模块脚本 MIME 类型。
 3. 未来确认发布时，先取远程 main 最新副本并和本地内容比较。将本目录的站点文件放在仓库根，保留原 MIT LICENSE 和站点验证标签。旧版 `_pages/about.md` 已被根目录 index.html 取代，两者都指向 /，不可同时启用。核对旧版模板、样式、爬虫和辅助文件，避免误覆盖远端新增内容。只提交经确认的源码差异。
 4. 当前仓库公开的 [Actions 记录](https://github.com/yuquanle/yuquanle.github.io/actions) 显示 main 分支的 pages build and deployment。发布前在 Settings → Pages 核对实际来源为 main 的根目录或既有等效流程。确认后按原流程合入 main，等待 Pages 自动构建，在 Actions 查看结果，最后检查线上 URL 和缓存。无需另设托管或添加部署密钥。参见 [GitHub Pages 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
-## 访客统计接口
+发布后运行 `py -3 -X utf8 tests/browser.py --live`，用四种视口只读检查正式站，截图放到上级 checks/live 目录。测试不会上报访问。检查两份旧的 checks/external-links-*.txt 和演示 JSON 路径均返回 404。正式网址为 [yuquanle.github.io](https://yuquanle.github.io/)。
 
-`getVisitors()` 当前仅读取静态 visitors-demo.json。points 每项是地区代码、经度、纬度和模拟访问次数。统计适配器给出 total、unique、regions、updated 和 points。地图使用工作目录提供的 Natural Earth 110m 数据，通过 Canvas 正射投影渲染。视口接近地球仪时才加载，离开视口停止动画。
+## 访客统计
 
-接入正式数据时应使用经过同意的粗粒度汇总接口，缺失的 unique 可设为 null。检查服务隐私说明、缓存与更新时间后再变更页面说明。不要在前端暴露密钥、原始 IP 或访客身份。
+GitHub Pages 继续托管主页。Cloudflare 免费版只处理访客统计。配置入口是 `_config.yml` 中的 `visitor_endpoint`。留空后停止统计请求。若永久关闭统计，同时在 Cloudflare 停用该 Worker。
+
+- 只有正式主页在前台连续可见 1.5 秒后才发送一次无正文的 POST。浏览器在本地保存 30 分钟的过期时间，不生成设备 ID。重复刷新通常只记一次。用户禁用本地存储时去重可能失效。已开启 DNT、GPC、自动化浏览器、嵌入框架、本地预览和其他项目子路径均不计数。
+- 统计口径为记录到的访问次数，无法精确识别独立访客。Cloudflare 处理网络连接并提供国家或地区代码，统计应用不读取或保存原始 IP、设备信息、访问路径或个人身份。工作人员不要开启请求日志。只读 GET 返回总数、最近更新的 UTC 日期和地区计数。未知地区仅计入总数。
+- 地球仪接近视口时才加载。光点是 Natural Earth 地图标签的近似位置。区域标签缺失时只计入统计，不绘制虚假光点。统计不可用时保留可旋转地球并显示简短说明，不使用演示值。
+- Worker 限定写请求来源为正式主页，检查请求路径和载荷。每个 Cloudflare 边缘节点每分钟限约 45 次写入请求。数据库用一条原子 SQL 将每日有效计数限制在 25,000 次，按 UTC 自然日复位。读请求通常缓存 5 分钟，空数据缓存 15 秒。D1 只有一行，按地区累加数字，不按访问添加历史记录。
+- 防护可降低误计和数据库消耗，无法消除恶意请求，也不保证唯一性或可用性。请求到达 Worker 即可能消耗请求额度。超限、禁用脚本或网络拦截会少计。检查 [Workers 免费额度](https://developers.cloudflare.com/workers/platform/pricing/) 和 [D1 免费额度](https://developers.cloudflare.com/d1/platform/pricing/)，不自动开通付费服务。
+- 修改主页内容无需重新发布 Worker。仅修改统计后端时才需在 Cloudflare 官方 Wrangler 中使用已授权账号。源文件为 `tools/visitors/worker.mjs`，表结构为 `schema.sql`。把同目录的 `wrangler.example.json` 复制为本地 `wrangler.json`，填写已有 D1 数据库的 ID，保留原库和绑定。仅初次建库需执行初始化，不能用测试数据覆盖生产数据。
+
+```powershell
+wrangler d1 list
+wrangler deploy --dry-run --config tools/visitors/wrangler.json
+# 只在获准上线统计后端时运行下一条
+wrangler deploy --config tools/visitors/wrangler.json
+```
+
+仅用 GET 核对统计接口。禁止使用真实 POST 做压测。测试使用 `tests/visitors-worker.test.mjs` 中的内存 SQLite 或 Wrangler 本地模式。开启浏览器的自动化测试使用 `tests/visitors-browser.py`，它拦截全部网络请求并在隔离环境内模拟正常、限流、错误数据、断网和超时。
